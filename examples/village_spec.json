@@ -1,0 +1,16 @@
+{
+  "name": "Caleta del Faro",
+  "author": "MCP Map Creator",
+  "sky": "day",
+  "fog": [0.68, 0.76, 0.80, 0.012],
+  "ground": {"texture": "none", "size": 330, "tile": 4},
+  "monsters": ["tinkywinky"],
+  "boss": "none",
+  "ambience": "none",
+  "vehicles": false,
+  "structures": [
+    {"type": "village", "center": [0, 0]}
+  ],
+  "filename": "Caleta del Faro.txt",
+  "overwrite": true
+}

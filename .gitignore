@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.DS_Store
+Thumbs.db
+
+# Salidas temporales de renders
+/tmp/
+*.log
+
+# No subir datos del cliente ni credenciales
+Slendytubbies3_REDACTED_Windows_v0.3.6a/
+Slendytubbies3_REDACTED_MOD_036/
+server patch/
+
+# Mapas de terceros usados solo como referencia local de parseo
+/AmongUs.txt
+/Dead_Highway_Day.txt
+/FIVE-NIGHTS-AT-TUBBIES.txt
+/Pacman.txt

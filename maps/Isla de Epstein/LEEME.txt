@@ -1,0 +1,31 @@
+Isla de Epstein
+===============
+
+Autor: MCP Map Creator
+Objetos: 2726
+Modos: all
+Cielo: day
+
+Contenido de esta carpeta
+-------------------------
+portada.png              Carátula del mapa.
+mapa_superior.png        Vista cenital completa.
+perspectiva_jugador.png  Vista en primera persona desde el spawn.
+Isla de Epstein.txt      Mapa listo para el juego.
+
+Descripción
+-----------
+- Recreación libre de Little St. James (islas Vírgenes, Caribe).
+- Templo de rayas azules y blancas con puerta arqueada y laberinto.
+- Residencia principal, piscina, cabañas, muelle, yate y helipuerto.
+
+Cómo instalarlo
+---------------
+1. Copia el archivo .txt en:
+   Slendytubbies3/User_Data/Custom Maps/
+2. Abre el juego.
+3. MULTIPLAYER -> HOST GAME -> Map Name -> Custom Maps.
+4. Elige 'Custom: Isla de Epstein' y pulsa START GAME.
+
+Si el juego estaba abierto al copiar el mapa, cierra y vuelve a abrir
+el menú para que aparezca en la lista.

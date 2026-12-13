@@ -1,0 +1,31 @@
+Caleta del Faro
+===============
+
+Autor: MCP Map Creator
+Objetos: 729
+Modos: all
+Cielo: day
+
+Contenido de esta carpeta
+-------------------------
+portada.png              Carátula del mapa.
+mapa_superior.png        Vista cenital completa.
+perspectiva_jugador.png  Vista en primera persona desde el spawn.
+Caleta del Faro.txt      Mapa listo para el juego.
+
+Descripción
+-----------
+- Pueblo costero de demostración construido solo con texturas.
+- Casas de piedra, ladrillo y madera con puerta e interior.
+- Plaza con fuente, muelle de madera y faro sobre roca.
+
+Cómo instalarlo
+---------------
+1. Copia el archivo .txt en:
+   Slendytubbies3/User_Data/Custom Maps/
+2. Abre el juego.
+3. MULTIPLAYER -> HOST GAME -> Map Name -> Custom Maps.
+4. Elige 'Custom: Caleta del Faro' y pulsa START GAME.
+
+Si el juego estaba abierto al copiar el mapa, cierra y vuelve a abrir
+el menú para que aparezca en la lista.

@@ -1,0 +1,16 @@
+{
+  "name": "Isla de Epstein",
+  "author": "MCP Map Creator",
+  "sky": "day",
+  "fog": [0.70, 0.82, 0.88, 0.010],
+  "ground": {"texture": "none", "size": 560, "tile": 4},
+  "monsters": ["tinkywinky"],
+  "boss": "none",
+  "ambience": "none",
+  "vehicles": false,
+  "structures": [
+    {"type": "island", "center": [0, 0]}
+  ],
+  "filename": "Isla de Epstein.txt",
+  "overwrite": true
+}

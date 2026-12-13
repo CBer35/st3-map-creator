@@ -1,0 +1,969 @@
+{
+ "version": "0.3.6a",
+ "note": "Nombres de Texture2D verificados en los assets del cliente 0.3.6a. Usar solo estos nombres en tex=.",
+ "count": 131,
+ "categories": [
+  "agua",
+  "cristal",
+  "hormigon",
+  "ladrillo",
+  "madera",
+  "metal",
+  "muro",
+  "nieve",
+  "piedra",
+  "suelo",
+  "tejado",
+  "tela",
+  "vegetacion"
+ ],
+ "textures": [
+  {
+   "name": "Water_Deep",
+   "category": "agua",
+   "w": 32,
+   "h": 32,
+   "avg": "#036380",
+   "note": "Agua profunda azulada."
+  },
+  {
+   "name": "Glass1",
+   "category": "cristal",
+   "w": 512,
+   "h": 512,
+   "avg": "#727276",
+   "note": "Cristal gris."
+  },
+  {
+   "name": "Glass_A",
+   "category": "cristal",
+   "w": 512,
+   "h": 512,
+   "avg": "#4C5865",
+   "note": "Cristal azulado semitransparente."
+  },
+  {
+   "name": "Wall_Window_Big_AlbedoTransparency",
+   "category": "cristal",
+   "w": 512,
+   "h": 512,
+   "avg": "#706F6F",
+   "note": "Ventanales oscuros; usar como fachada o cristalera."
+  },
+  {
+   "name": "Ceiling_A",
+   "category": "hormigon",
+   "w": 512,
+   "h": 512,
+   "avg": "#6F6865"
+  },
+  {
+   "name": "Concrete_Ground_1A",
+   "category": "hormigon",
+   "w": 1024,
+   "h": 1024,
+   "avg": "#6E6D6A"
+  },
+  {
+   "name": "metal_ceiling",
+   "category": "hormigon",
+   "w": 2048,
+   "h": 2048,
+   "avg": "#6A695D"
+  },
+  {
+   "name": "Pavement",
+   "category": "hormigon",
+   "w": 1024,
+   "h": 1024,
+   "avg": "#60584A"
+  },
+  {
+   "name": "T_Concrete_Beams_D",
+   "category": "hormigon",
+   "w": 512,
+   "h": 512,
+   "avg": "#7C7A6E"
+  },
+  {
+   "name": "T_Concrete_Plates_D",
+   "category": "hormigon",
+   "w": 512,
+   "h": 512,
+   "avg": "#CDC8BC"
+  },
+  {
+   "name": "T_Floor_Plates_D",
+   "category": "hormigon",
+   "w": 512,
+   "h": 512,
+   "avg": "#6C625A"
+  },
+  {
+   "name": "Bricks1",
+   "category": "ladrillo",
+   "w": 1024,
+   "h": 1024,
+   "avg": "#675F4F"
+  },
+  {
+   "name": "Bricks2",
+   "category": "ladrillo",
+   "w": 512,
+   "h": 512,
+   "avg": "#60584A"
+  },
+  {
+   "name": "Bricks3",
+   "category": "ladrillo",
+   "w": 512,
+   "h": 512,
+   "avg": "#5E574A"
+  },
+  {
+   "name": "Bricks4",
+   "category": "ladrillo",
+   "w": 1024,
+   "h": 1024,
+   "avg": "#5A5347"
+  },
+  {
+   "name": "TilesDiff",
+   "category": "ladrillo",
+   "w": 1024,
+   "h": 1024,
+   "avg": "#AEA188"
+  },
+  {
+   "name": "castle_wood_tile",
+   "category": "madera",
+   "w": 1024,
+   "h": 1024,
+   "avg": "#4E4F4F"
+  },
+  {
+   "name": "Log_A",
+   "category": "madera",
+   "w": 256,
+   "h": 512,
+   "avg": "#72665F"
+  },
+  {
+   "name": "LogWall_A",
+   "category": "madera",
+   "w": 512,
+   "h": 512,
+   "avg": "#877771"
+  },
+  {
+   "name": "T_PlyWood_D",
+   "category": "madera",
+   "w": 512,
+   "h": 512,
+   "avg": "#8F6A46",
+   "note": "Madera contrachapada cálida."
+  },
+  {
+   "name": "TI_Wood_Dif",
+   "category": "madera",
+   "w": 1024,
+   "h": 1024,
+   "avg": "#413F30"
+  },
+  {
+   "name": "wood",
+   "category": "madera",
+   "w": 2048,
+   "h": 2048,
+   "avg": "#222117"
+  },
+  {
+   "name": "Wood1",
+   "category": "madera",
+   "w": 1024,
+   "h": 1024,
+   "avg": "#5B5650"
+  },
+  {
+   "name": "Wood2",
+   "category": "madera",
+   "w": 256,
+   "h": 512,
+   "avg": "#4F4641"
+  },
+  {
+   "name": "WoodCrates",
+   "category": "madera",
+   "w": 512,
+   "h": 512,
+   "avg": "#9F968C"
+  },
+  {
+   "name": "WoodEnds_A",
+   "category": "madera",
+   "w": 512,
+   "h": 512,
+   "avg": "#B0A89F"
+  },
+  {
+   "name": "WoodFloor_A",
+   "category": "madera",
+   "w": 512,
+   "h": 512,
+   "avg": "#757471"
+  },
+  {
+   "name": "Woodtrim_Base_color",
+   "category": "madera",
+   "w": 512,
+   "h": 512,
+   "avg": "#682E13"
+  },
+  {
+   "name": "WoodWall_A",
+   "category": "madera",
+   "w": 512,
+   "h": 512,
+   "avg": "#695D51",
+   "note": "Tablas verticales con zócalo de piedra."
+  },
+  {
+   "name": "bluemetal",
+   "category": "metal",
+   "w": 512,
+   "h": 1024,
+   "avg": "#3D7CAC"
+  },
+  {
+   "name": "Metal1",
+   "category": "metal",
+   "w": 1024,
+   "h": 1024,
+   "avg": "#939393"
+  },
+  {
+   "name": "Metal2",
+   "category": "metal",
+   "w": 512,
+   "h": 512,
+   "avg": "#4D5145"
+  },
+  {
+   "name": "Metal3",
+   "category": "metal",
+   "w": 1024,
+   "h": 1024,
+   "avg": "#86908E"
+  },
+  {
+   "name": "Metal4",
+   "category": "metal",
+   "w": 256,
+   "h": 256,
+   "avg": "#575350"
+  },
+  {
+   "name": "Metal5",
+   "category": "metal",
+   "w": 1024,
+   "h": 1024,
+   "avg": "#3C3C3C"
+  },
+  {
+   "name": "metal_pannels_clean",
+   "category": "metal",
+   "w": 2048,
+   "h": 2048,
+   "avg": "#808D7F"
+  },
+  {
+   "name": "ridged_metal",
+   "category": "metal",
+   "w": 2048,
+   "h": 2048,
+   "avg": "#828279"
+  },
+  {
+   "name": "T_Barrel_Metal_D",
+   "category": "metal",
+   "w": 512,
+   "h": 512,
+   "avg": "#3E837E"
+  },
+  {
+   "name": "T_Metal_D",
+   "category": "metal",
+   "w": 256,
+   "h": 128,
+   "avg": "#957B5C"
+  },
+  {
+   "name": "T_Pipes_Metal_D",
+   "category": "metal",
+   "w": 256,
+   "h": 256,
+   "avg": "#623A37"
+  },
+  {
+   "name": "TCom_Rust_Pitted_1K_albedo",
+   "category": "metal",
+   "w": 1024,
+   "h": 1024,
+   "avg": "#47413E",
+   "note": "Metal oxidado con picaduras."
+  },
+  {
+   "name": "alternative_wall",
+   "category": "muro",
+   "w": 1024,
+   "h": 1024,
+   "avg": "#393B3B"
+  },
+  {
+   "name": "panel_wall_d",
+   "category": "muro",
+   "w": 512,
+   "h": 512,
+   "avg": "#505353"
+  },
+  {
+   "name": "Wall_Door_AlbedoTransparency",
+   "category": "muro",
+   "w": 1024,
+   "h": 1024,
+   "avg": "#6E6D6D",
+   "note": "Muro con puerta; usar para fachadas."
+  },
+  {
+   "name": "Wall_Opening_AlbedoTransparency",
+   "category": "muro",
+   "w": 1024,
+   "h": 1024,
+   "avg": "#737272",
+   "note": "Muro con vano rectangular; usar para fachadas y pasillos."
+  },
+  {
+   "name": "Wall_Simple_AlbedoTransparency",
+   "category": "muro",
+   "w": 1024,
+   "h": 1024,
+   "avg": "#6A6969",
+   "note": "Muro con hueco de arco. Ideal como fachada en un plano, no en un cubo completo."
+  },
+  {
+   "name": "wallTile_A_C",
+   "category": "muro",
+   "w": 512,
+   "h": 512,
+   "avg": "#3E3C3A"
+  },
+  {
+   "name": "wallTile_B_C",
+   "category": "muro",
+   "w": 512,
+   "h": 512,
+   "avg": "#2F2D2A"
+  },
+  {
+   "name": "ice02",
+   "category": "nieve",
+   "w": 2048,
+   "h": 2048,
+   "avg": "#C7DAE3",
+   "note": "Hielo azulado."
+  },
+  {
+   "name": "snow01",
+   "category": "nieve",
+   "w": 2048,
+   "h": 2048,
+   "avg": "#EBEDF2",
+   "note": "Nieve blanca."
+  },
+  {
+   "name": "snow03",
+   "category": "nieve",
+   "w": 2048,
+   "h": 2048,
+   "avg": "#E6E7E8",
+   "note": "Nieve con huellas."
+  },
+  {
+   "name": "snow1",
+   "category": "nieve",
+   "w": 512,
+   "h": 512,
+   "avg": "#C4CCD3",
+   "note": "Nieve compacta."
+  },
+  {
+   "name": "cave_floor",
+   "category": "piedra",
+   "w": 1024,
+   "h": 1024,
+   "avg": "#443C32"
+  },
+  {
+   "name": "cave_wall",
+   "category": "piedra",
+   "w": 1024,
+   "h": 1024,
+   "avg": "#312B25"
+  },
+  {
+   "name": "Cliff (Layered Rock)",
+   "category": "piedra",
+   "w": 512,
+   "h": 512,
+   "avg": "#726C5F",
+   "note": "Roca estratificada."
+  },
+  {
+   "name": "Rock1",
+   "category": "piedra",
+   "w": 256,
+   "h": 256,
+   "avg": "#616161"
+  },
+  {
+   "name": "Rock2",
+   "category": "piedra",
+   "w": 256,
+   "h": 256,
+   "avg": "#616262"
+  },
+  {
+   "name": "Rock3",
+   "category": "piedra",
+   "w": 512,
+   "h": 512,
+   "avg": "#616162"
+  },
+  {
+   "name": "Rock4",
+   "category": "piedra",
+   "w": 512,
+   "h": 512,
+   "avg": "#616162"
+  },
+  {
+   "name": "Rock6",
+   "category": "piedra",
+   "w": 512,
+   "h": 512,
+   "avg": "#636364"
+  },
+  {
+   "name": "Rock7",
+   "category": "piedra",
+   "w": 512,
+   "h": 512,
+   "avg": "#626263"
+  },
+  {
+   "name": "Rock_02_Dif_Spec",
+   "category": "piedra",
+   "w": 1024,
+   "h": 1024,
+   "avg": "#4C4643"
+  },
+  {
+   "name": "Rock_03_Dif_Spec",
+   "category": "piedra",
+   "w": 1024,
+   "h": 1024,
+   "avg": "#53514F"
+  },
+  {
+   "name": "Rock_05_Dif_Spec",
+   "category": "piedra",
+   "w": 1024,
+   "h": 1024,
+   "avg": "#5F5A58"
+  },
+  {
+   "name": "RockLarge_A_A",
+   "category": "piedra",
+   "w": 512,
+   "h": 512,
+   "avg": "#7B766D"
+  },
+  {
+   "name": "RockLarge_B_A",
+   "category": "piedra",
+   "w": 512,
+   "h": 512,
+   "avg": "#656660"
+  },
+  {
+   "name": "RockLarge_C_A",
+   "category": "piedra",
+   "w": 512,
+   "h": 512,
+   "avg": "#7B766D"
+  },
+  {
+   "name": "RockMedium_A_A",
+   "category": "piedra",
+   "w": 512,
+   "h": 512,
+   "avg": "#656159"
+  },
+  {
+   "name": "RockMedium_B_A",
+   "category": "piedra",
+   "w": 512,
+   "h": 512,
+   "avg": "#5A564C"
+  },
+  {
+   "name": "RockMedium_C_A",
+   "category": "piedra",
+   "w": 512,
+   "h": 512,
+   "avg": "#5B5851"
+  },
+  {
+   "name": "Sandstone",
+   "category": "piedra",
+   "w": 1024,
+   "h": 1024,
+   "avg": "#332D25",
+   "note": "Piedra arenisca."
+  },
+  {
+   "name": "Stone1",
+   "category": "piedra",
+   "w": 1024,
+   "h": 1024,
+   "avg": "#625C4F"
+  },
+  {
+   "name": "Stone2",
+   "category": "piedra",
+   "w": 1024,
+   "h": 1024,
+   "avg": "#5B5346"
+  },
+  {
+   "name": "Stone3",
+   "category": "piedra",
+   "w": 1024,
+   "h": 1024,
+   "avg": "#514B40"
+  },
+  {
+   "name": "stone_tiled1",
+   "category": "piedra",
+   "w": 256,
+   "h": 256,
+   "avg": "#43423C"
+  },
+  {
+   "name": "stone_tiled2",
+   "category": "piedra",
+   "w": 256,
+   "h": 256,
+   "avg": "#42423C"
+  },
+  {
+   "name": "StoneTile",
+   "category": "piedra",
+   "w": 2048,
+   "h": 2048,
+   "avg": "#211E10"
+  },
+  {
+   "name": "TI_StoneWall_Dif",
+   "category": "piedra",
+   "w": 2048,
+   "h": 2048,
+   "avg": "#555447",
+   "note": "Piedra lisa de sillería."
+  },
+  {
+   "name": "Cracked_Earth_1A",
+   "category": "suelo",
+   "w": 1024,
+   "h": 1024,
+   "avg": "#5F5A56",
+   "note": "Tierra agrietada."
+  },
+  {
+   "name": "dirt",
+   "category": "suelo",
+   "w": 256,
+   "h": 256,
+   "avg": "#3F3521"
+  },
+  {
+   "name": "Dirt_1A",
+   "category": "suelo",
+   "w": 1024,
+   "h": 1024,
+   "avg": "#6D5D49"
+  },
+  {
+   "name": "earth",
+   "category": "suelo",
+   "w": 256,
+   "h": 256,
+   "avg": "#9E8B6F"
+  },
+  {
+   "name": "GoundGrass_1",
+   "category": "suelo",
+   "w": 512,
+   "h": 512,
+   "avg": "#657534"
+  },
+  {
+   "name": "Grass",
+   "category": "suelo",
+   "w": 256,
+   "h": 256,
+   "avg": "#626F3C"
+  },
+  {
+   "name": "grass04",
+   "category": "suelo",
+   "w": 128,
+   "h": 128,
+   "avg": "#C0BEBF"
+  },
+  {
+   "name": "Grass1",
+   "category": "suelo",
+   "w": 1024,
+   "h": 1024,
+   "avg": "#524D35"
+  },
+  {
+   "name": "Grass2",
+   "category": "suelo",
+   "w": 1024,
+   "h": 1024,
+   "avg": "#52552E"
+  },
+  {
+   "name": "Grass6",
+   "category": "suelo",
+   "w": 1024,
+   "h": 1024,
+   "avg": "#3C3627"
+  },
+  {
+   "name": "Grass_Worn_1A",
+   "category": "suelo",
+   "w": 1024,
+   "h": 1024,
+   "avg": "#383322"
+  },
+  {
+   "name": "Ground11B",
+   "category": "suelo",
+   "w": 1024,
+   "h": 1024,
+   "avg": "#675A48",
+   "note": "Adoquín de piedra."
+  },
+  {
+   "name": "Ground12",
+   "category": "suelo",
+   "w": 1024,
+   "h": 1024,
+   "avg": "#5A4B35",
+   "note": "Grava y tierra."
+  },
+  {
+   "name": "ground4",
+   "category": "suelo",
+   "w": 256,
+   "h": 256,
+   "avg": "#51542C"
+  },
+  {
+   "name": "Old_Grass",
+   "category": "suelo",
+   "w": 256,
+   "h": 256,
+   "avg": "#515533"
+  },
+  {
+   "name": "Rock_Ground_1A1",
+   "category": "suelo",
+   "w": 1024,
+   "h": 1024,
+   "avg": "#625443"
+  },
+  {
+   "name": "Sand_01",
+   "category": "suelo",
+   "w": 1024,
+   "h": 1024,
+   "avg": "#635642"
+  },
+  {
+   "name": "Sand_02",
+   "category": "suelo",
+   "w": 1024,
+   "h": 1024,
+   "avg": "#6C5E46"
+  },
+  {
+   "name": "Terrain_Grass_A",
+   "category": "suelo",
+   "w": 2048,
+   "h": 2048,
+   "avg": "#404124",
+   "note": "Césped oscuro irregular."
+  },
+  {
+   "name": "Metal roof",
+   "category": "tejado",
+   "w": 1024,
+   "h": 1024,
+   "avg": "#767676",
+   "note": "Chapa metálica con juntas."
+  },
+  {
+   "name": "Roof_A",
+   "category": "tejado",
+   "w": 512,
+   "h": 512,
+   "avg": "#615A53",
+   "note": "Tejas de pizarra."
+  },
+  {
+   "name": "TI_Wood_Roof",
+   "category": "tejado",
+   "w": 2048,
+   "h": 2048,
+   "avg": "#424034",
+   "note": "Tejado de tablillas de madera."
+  },
+  {
+   "name": "carpet",
+   "category": "tela",
+   "w": 512,
+   "h": 512,
+   "avg": "#191919",
+   "note": "Alfombra gris oscura."
+  },
+  {
+   "name": "fabric 1",
+   "category": "tela",
+   "w": 512,
+   "h": 512,
+   "avg": "#6E5136",
+   "note": "Tejido beige neutro."
+  },
+  {
+   "name": "fabric 10",
+   "category": "tela",
+   "w": 256,
+   "h": 256,
+   "avg": "#0A1407"
+  },
+  {
+   "name": "fabric 11",
+   "category": "tela",
+   "w": 512,
+   "h": 512,
+   "avg": "#494949",
+   "note": "Tejido gris neutro."
+  },
+  {
+   "name": "fabric 15",
+   "category": "tela",
+   "w": 512,
+   "h": 128,
+   "avg": "#2D2A27"
+  },
+  {
+   "name": "fabric 18",
+   "category": "tela",
+   "w": 512,
+   "h": 512,
+   "avg": "#475151"
+  },
+  {
+   "name": "fabric 19",
+   "category": "tela",
+   "w": 512,
+   "h": 512,
+   "avg": "#2D2117"
+  },
+  {
+   "name": "fabric 3",
+   "category": "tela",
+   "w": 512,
+   "h": 256,
+   "avg": "#141B22"
+  },
+  {
+   "name": "fabric 8",
+   "category": "tela",
+   "w": 512,
+   "h": 512,
+   "avg": "#786965"
+  },
+  {
+   "name": "fabric 9",
+   "category": "tela",
+   "w": 512,
+   "h": 256,
+   "avg": "#565343"
+  },
+  {
+   "name": "Leather0042_2_S",
+   "category": "tela",
+   "w": 512,
+   "h": 512,
+   "avg": "#856C36",
+   "note": "Cuero marrón."
+  },
+  {
+   "name": "_Grass_",
+   "category": "vegetacion",
+   "w": 256,
+   "h": 256,
+   "avg": "#667E11"
+  },
+  {
+   "name": "BushA_A",
+   "category": "vegetacion",
+   "w": 512,
+   "h": 512,
+   "avg": "#4F4E3B"
+  },
+  {
+   "name": "BushB_A",
+   "category": "vegetacion",
+   "w": 512,
+   "h": 512,
+   "avg": "#3D3F2D"
+  },
+  {
+   "name": "BushC_A",
+   "category": "vegetacion",
+   "w": 512,
+   "h": 512,
+   "avg": "#566942"
+  },
+  {
+   "name": "DetailGrass_01",
+   "category": "vegetacion",
+   "w": 256,
+   "h": 256,
+   "avg": "#53613D"
+  },
+  {
+   "name": "DGrass_02",
+   "category": "vegetacion",
+   "w": 256,
+   "h": 256,
+   "avg": "#7A755B"
+  },
+  {
+   "name": "DryGrass_02",
+   "category": "vegetacion",
+   "w": 512,
+   "h": 512,
+   "avg": "#5C4B3A"
+  },
+  {
+   "name": "Fern",
+   "category": "vegetacion",
+   "w": 512,
+   "h": 512,
+   "avg": "#303819"
+  },
+  {
+   "name": "FernA2_A",
+   "category": "vegetacion",
+   "w": 512,
+   "h": 512,
+   "avg": "#6F8160"
+  },
+  {
+   "name": "FernA_A",
+   "category": "vegetacion",
+   "w": 512,
+   "h": 512,
+   "avg": "#55613E"
+  },
+  {
+   "name": "FernB2_A",
+   "category": "vegetacion",
+   "w": 512,
+   "h": 512,
+   "avg": "#556444"
+  },
+  {
+   "name": "G_Plant_Dif",
+   "category": "vegetacion",
+   "w": 512,
+   "h": 512,
+   "avg": "#3B431F"
+  },
+  {
+   "name": "Grass5",
+   "category": "vegetacion",
+   "w": 512,
+   "h": 1024,
+   "avg": "#4B3F30"
+  },
+  {
+   "name": "Reed_Plant_Dif",
+   "category": "vegetacion",
+   "w": 256,
+   "h": 256,
+   "avg": "#3B4022"
+  },
+  {
+   "name": "scattered_grass",
+   "category": "vegetacion",
+   "w": 512,
+   "h": 512,
+   "avg": "#55593F"
+  },
+  {
+   "name": "SGrass_01",
+   "category": "vegetacion",
+   "w": 512,
+   "h": 512,
+   "avg": "#4B4D2A"
+  },
+  {
+   "name": "tree_d",
+   "category": "vegetacion",
+   "w": 512,
+   "h": 512,
+   "avg": "#707064",
+   "note": "Corteza de árbol."
+  },
+  {
+   "name": "Tree_Tex",
+   "category": "vegetacion",
+   "w": 512,
+   "h": 512,
+   "avg": "#817F71",
+   "note": "Hojas de árbol con alfa; usar en planos o esferas de follaje."
+  },
+  {
+   "name": "Waterplants1",
+   "category": "vegetacion",
+   "w": 1024,
+   "h": 1024,
+   "avg": "#62523A"
+  },
+  {
+   "name": "Waterplants2",
+   "category": "vegetacion",
+   "w": 512,
+   "h": 512,
+   "avg": "#4F4624"
+  }
+ ]
+}

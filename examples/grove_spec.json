@@ -1,0 +1,22 @@
+{
+  "name": "Grove Street",
+  "author": "MCP Map Creator",
+  "sky": "day",
+  "fog": [0.72, 0.78, 0.66, 0.012],
+  "ground": {
+    "texture": "grass2",
+    "size": 700,
+    "tile": 4
+  },
+  "monsters": ["tinkywinky"],
+  "boss": "none",
+  "ambience": "none",
+  "vehicles": true,
+  "structures": [
+    {
+      "type": "grove",
+      "center": [0, 0]
+    }
+  ],
+  "filename": "Grove Street.txt"
+}
