@@ -7,7 +7,7 @@
   "monsters": ["tinkywinky"],
   "boss": "none",
   "ambience": "none",
-  "vehicles": false,
+  "vehicles": true,
   "structures": [
     {"type": "island", "center": [0, 0]}
   ],

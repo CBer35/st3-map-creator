@@ -568,7 +568,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--center-z", type=float, default=0.0)
     p.add_argument("--monsters", default="tinkywinky")
     p.add_argument("--boss", default="none")
-    p.add_argument("--vehicles", action="store_true", default=False)
+    p.add_argument("--vehicles", dest="vehicles", action="store_true",
+                   default=True, help="Vehículos activados (por defecto)")
+    p.add_argument("--no-vehicles", dest="vehicles", action="store_false",
+                   help="Desactiva los vehículos")
     p.add_argument("--filename", default="Isla de Epstein.txt")
     p.add_argument("--out-dir", default=None)
     p.add_argument("--overwrite", action="store_true")
@@ -596,7 +599,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--center-z", type=float, default=0.0)
     p.add_argument("--monsters", default="tinkywinky")
     p.add_argument("--boss", default="none")
-    p.add_argument("--vehicles", action="store_true", default=False)
+    p.add_argument("--vehicles", dest="vehicles", action="store_true",
+                   default=True, help="Vehículos activados (por defecto)")
+    p.add_argument("--no-vehicles", dest="vehicles", action="store_false",
+                   help="Desactiva los vehículos")
     p.add_argument("--filename", default="Caleta del Faro.txt")
     p.add_argument("--out-dir", default=None)
     p.add_argument("--overwrite", action="store_true")

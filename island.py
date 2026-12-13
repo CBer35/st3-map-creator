@@ -75,6 +75,7 @@ COURT_BLUE = "356F93"
 ASPHALT = "4B4D4E"
 CONCRETE = "CFC9B8"
 RED_MOSAIC = "B13A2C"
+METAL_GRAY = "8A8F92"
 
 PALM_TRUNK = "8B6B4A"
 PALM_LEAF = "3D7A34"
@@ -267,24 +268,28 @@ def _path(out, points, width=5.0, color=PATH) -> None:
 def _paths(out) -> None:
     # Muelle -> templo.
     _path(out, [(-136, 15), (-124, 22), (-116, 31), (-105, 38), (-97, 44)],
-          7.0, SAND_LIGHT)
+          9.0, SAND_LIGHT)
     # Templo -> centro -> residencia principal.
     _path(out, [(-90, 39), (-78, 33), (-62, 29), (-44, 25), (-27, 16),
-                (-15, 0), (-14, -18), (-15, -40), (-15, -47)], 5.5)
+                (-15, 0), (-14, -18), (-15, -40), (-15, -47)], 7.5)
     # Bifurcación a la pista de tenis.
-    _path(out, [(-27, 16), (-8, 20), (14, 23), (30, 27), (43, 30)], 4.5)
+    _path(out, [(-27, 16), (-8, 20), (14, 23), (30, 27), (43, 30)], 6.0)
     # Tenis -> helipuerto.
-    _path(out, [(43, 30), (56, 24), (66, 13), (72, 6)], 4.0)
+    _path(out, [(43, 30), (56, 24), (66, 13), (72, 6)], 5.5)
     # Centro -> playa sur.
-    _path(out, [(-27, 16), (-20, 38), (-8, 55), (10, 68), (24, 78)], 4.5)
+    _path(out, [(-27, 16), (-20, 38), (-8, 55), (10, 68), (24, 78)], 6.0)
     # Muelle -> residencia por el oeste.
     _path(out, [(-136, 15), (-126, 2), (-108, -14), (-84, -30),
-                (-58, -40), (-34, -46)], 4.0)
+                (-58, -40), (-34, -46)], 5.5)
     # Helipuerto -> playa este.
-    _path(out, [(72, 6), (88, 20), (98, 34), (100, 46)], 3.2, SAND_LIGHT)
-
-    # Camino de servicio junto a la piscina.
-    _path(out, [(-15, -40), (4, -42), (18, -44), (30, -48)], 3.0, CONCRETE)
+    _path(out, [(72, 6), (88, 20), (98, 34), (100, 46)], 4.5, SAND_LIGHT)
+    # Centro -> residencia -> piscina -> villas (circuito amplio).
+    _path(out, [(-15, -47), (-6, -52), (6, -52), (14, -49)], 5.0, CONCRETE)
+    _path(out, [(14, -49), (18, -62), (20, -70), (24, -77)], 4.5, CONCRETE)
+    _path(out, [(-15, -47), (-30, -58), (-40, -66), (-49, -70)], 4.0,
+          SAND_LIGHT)
+    # Helipuerto -> tenis -> playa sur (ruta de servicio).
+    _path(out, [(72, 6), (58, 20), (50, 34), (44, 48), (34, 62)], 4.0)
 
 
 def _hedge_arc(out, cx, cz, radius, a0, a1, segments=26, height=1.25,
@@ -447,6 +452,29 @@ def _temple_podium(out, cx=TEMPLE_CX, cz=TEMPLE_CZ) -> None:
     _cyl(out, cx - 15.2, cz + 4.0, 0.55, 0.12, "6E7273",
          bottom=floor_y + 1.15)
     _sphere(out, cx - 15.0, floor_y + 1.15, cz + 4.0, 0.14, GOLD)
+    # Nicho secreto al fondo de la cripta (detrás de la estantería).
+    nx, nz = cx, cz - 16.0
+    _box(out, nx - 2.6, floor_y + 1.15, nz, 0.32, 2.30, 2.4,
+         STONE_DARK)
+    _box(out, nx + 2.6, floor_y + 1.15, nz, 0.32, 2.30, 2.4,
+         STONE_DARK)
+    _box(out, nx, floor_y + 2.25, nz - 1.1, 5.5, 0.30, 2.4,
+         STONE_DARK)
+    _box(out, nx, floor_y + 0.05, nz, 5.2, 0.10, 2.3, "5E5648")
+    for i in range(6):
+        _box(out, nx - 1.4 + (i % 3) * 0.75,
+             floor_y + 0.28 + (i // 3) * 0.20, nz - 0.55,
+             0.62, 0.18, 0.34, GOLD)
+    _box(out, nx + 1.2, floor_y + 0.50, nz + 0.35, 1.2, 0.9, 1.2,
+         WOOD_DARK)
+    _box(out, nx + 1.2, floor_y + 0.98, nz + 0.35, 0.85, 0.10, 0.60,
+         "101010")
+    _box(out, nx + 1.2, floor_y + 1.04, nz + 0.35, 0.72, 0.03, 0.50,
+         GOLD)
+    out.append(S.MapObject("custard",
+                           [nx + 0.5, floor_y + 0.55, nz + 0.15],
+                           [0, 0, 0], [1, 1, 1], {}))
+    _light(out, nx, floor_y + 2.0, nz, "FFE3A0", rng=7, intensity=0.8)
     # Iluminación fría de búnker.
     for lx, lz in ((-9.0, -9.0), (9.0, 9.0), (0.0, 14.0)):
         _light(out, cx + lx, floor_y + 2.2, cz + lz, "CFE3F2",
@@ -573,7 +601,14 @@ def _temple(out, cx=TEMPLE_CX, cz=TEMPLE_CZ) -> None:
         _box(out, tx, BASE + 3.0, tz, tw, 3.2, 0.12, "8E2E2E")
         _box(out, tx, BASE + 3.0, tz, tw - 0.5, 2.7, 0.14, "C9A227")
         _box(out, tx, BASE + 3.0, tz, tw - 0.9, 2.3, 0.16, "2F5FA6")
-    _light(out, cx, BASE + 6.5, cz, "FFE7B0", rng=18, intensity=1.3)
+    # Iluminación interior abundante: el templo debe poder verse por dentro.
+    for lx, lz in ((-5.5, -5.5), (5.5, -5.5), (-5.5, 5.5), (5.5, 5.5),
+                   (0.0, -6.0), (0.0, 6.0)):
+        _light(out, cx + lx, BASE + 6.4, cz + lz, "FFE7B0",
+               rng=13, intensity=1.15)
+    _light(out, cx, BASE + 6.5, cz, "FFF0CC", rng=19, intensity=1.4)
+    _light(out, cx, BASE + 4.2, north_z + 2.4, "FFE3B0", rng=10,
+           intensity=1.0)
 
     # Cornisa y azotea plana tostada.
     _box(out, cx, BASE + 9.92, cz, 20.2, 0.34, 20.2, TRIM)
@@ -871,15 +906,23 @@ def _pool_area(out, cx=20.0, cz=-55.0) -> None:
     for i in range(3):
         _box(out, cx - 6.5 + i * 0.9, BASE + 0.08, cz + 4.1, 0.8, 0.06,
              2.4, "E9F7F8")
-    # Cuatro cabañas al norte de la piscina.
+    # Cuatro cabañas al norte de la piscina (entrables y con luz).
     for i, bx in enumerate((6.0, 14.0, 22.0, 30.0)):
         bz = cz - 13.5
-        _box(out, bx, BASE + 1.35, bz, 5.4, 2.7, 4.6, WHITE)
-        _box(out, bx, BASE + 2.75, bz, 6.0, 0.25, 5.2, TRIM)
-        _hip_roof(out, bx, bz, 5.0, 4.2, BASE + 2.85, ROOF_BLUE, layers=2,
+        _room(out, bx, bz, 5.4, 4.6, 2.7, WHITE, door_face="south",
+              door_w=2.2, door_h=2.2, t=0.25, floor_color=WOOD_LIGHT)
+        _door_trim(out, bx, bz, 5.4, 4.6, "south", door_w=2.2, door_h=2.2)
+        _box(out, bx, BASE + 2.75, bz, 5.9, 0.24, 5.1, TRIM)
+        _hip_roof(out, bx, bz, 5.0, 4.2, BASE + 2.83, ROOF_BLUE, layers=2,
                   overhang=0.9)
-        _arch_panel(out, bx, bz + 2.31, BASE + 0.1, 2.2, 2.3,
-                    ARCH_DARK, face="south", depth=0.12)
+        # Cama pequeña y mesilla.
+        _box(out, bx + 1.2, BASE + 0.48, bz - 1.0, 2.0, 0.45, 2.0,
+             WHITE)
+        _box(out, bx + 1.2, BASE + 0.78, bz - 1.7, 1.8, 0.25, 0.6,
+             "E8E2D2")
+        _box(out, bx - 1.5, BASE + 0.42, bz - 1.5, 0.7, 0.7, 0.7,
+             WOOD_DARK)
+        _light(out, bx, BASE + 2.35, bz, "FFE3B0", rng=6, intensity=0.85)
         # Tumbona delante.
         _box(out, bx, BASE + 0.42, bz + 4.0, 1.1, 0.18, 2.6, WOOD_LIGHT)
         _box(out, bx, BASE + 0.55, bz + 4.8, 1.1, 0.55, 0.18, WOOD)
@@ -1000,15 +1043,18 @@ def _dock(out) -> None:
         for i in range(9):
             px = x0 + (x1 - x0) * i / 8.0
             _cyl(out, px, pz, 0.08, 1.0, WOOD, bottom=0.5)
-    # Caseta del muelle.
+    # Caseta del muelle (entrable).
     hx, hz = -170.0, 15.0
-    _box(out, hx, BASE + 1.5, hz, 7.5, 3.0, 7.0, WHITE)
-    _box(out, hx, BASE + 0.15, hz, 8.0, 0.3, 7.5, WOOD_LIGHT)
+    _room(out, hx, hz, 7.5, 7.0, 3.0, WHITE, door_face="east",
+          door_w=2.4, door_h=2.4, t=0.30, floor_color=WOOD_LIGHT)
+    _door_trim(out, hx, hz, 7.5, 7.0, "east", door_w=2.4, door_h=2.4)
     _hip_roof(out, hx, hz, 7.0, 6.4, BASE + 3.0, ROOF_BLUE, layers=2,
               overhang=1.2)
-    _arch_panel(out, hx, hz + 3.52, BASE + 0.3, 2.8, 2.5, ARCH_DARK,
-                face="south", depth=0.14)
-    _box(out, hx, BASE + 1.55, hz + 3.62, 5.8, 0.18, 0.12, TRIM)
+    _box(out, hx - 1.2, BASE + 0.85, hz, 3.6, 0.20, 1.2, WOOD_DARK)
+    _box(out, hx + 2.6, BASE + 1.1, hz - 2.2, 0.8, 1.6, 0.8, "4B4D4E")
+    _light(out, hx, BASE + 2.6, hz, "FFE3B0", rng=7, intensity=0.9)
+    _text(out, hx, BASE + 2.5, hz + 3.62, "DOCK", "F6F2E7",
+          yaw=180, scale=(1.0, 1.0, 1.0))
 
     # Yate blanco con franja azul.
     yx, yz = -160.0, 31.0
@@ -1038,6 +1084,35 @@ def _dock(out) -> None:
 # ---------------------------------------------------------------------------
 
 
+def _helicopter(out, cx: float, cz: float) -> None:
+    """Helicóptero ligero hecho con primitivas, aparcado en el helipuerto."""
+    y = BASE + 0.15
+    # Patines.
+    for sz in (-1.15, 1.15):
+        _box(out, cx, y + 0.28, cz + sz, 5.2, 0.16, 0.18, "3A3C3D")
+        for px in (-1.7, 1.7):
+            _box(out, cx + px, y + 0.48, cz + sz, 0.12, 0.42, 0.12,
+                 "4B4D4E")
+    # Fuselaje, morro y cabina.
+    _box(out, cx, y + 1.25, cz, 5.0, 1.6, 2.1, WHITE)
+    _box(out, cx - 0.6, y + 2.05, cz, 3.8, 0.28, 1.9, ROOF_BLUE)
+    _box(out, cx + 2.45, y + 1.15, cz, 1.4, 1.15, 1.9, WHITE)
+    _box(out, cx + 2.55, y + 1.45, cz, 1.0, 0.85, 1.7, GLASS)
+    _box(out, cx - 2.2, y + 1.15, cz, 0.8, 1.2, 1.9, WHITE)
+    # Cola.
+    _box(out, cx - 4.4, y + 1.35, cz, 4.2, 0.42, 0.45, WHITE)
+    _box(out, cx - 6.55, y + 1.75, cz, 0.55, 1.5, 0.35, ROOF_BLUE)
+    _box(out, cx - 6.5, y + 2.05, cz, 0.12, 1.3, 0.10, "D8D8D8")
+    # Rotor principal.
+    _cyl(out, cx, cz, 0.14, 0.7, "4B4D4E", bottom=y + 2.15)
+    _box(out, cx, y + 2.75, cz, 8.4, 0.10, 0.28, "2F3234")
+    _box(out, cx, y + 2.75, cz, 0.28, 0.10, 8.4, "2F3234")
+    _sphere(out, cx, y + 2.85, cz, 0.22, "4B4D4E")
+    # Detalles de color.
+    _box(out, cx, y + 0.62, cz, 4.6, 0.18, 2.18, ROOF_BLUE)
+    _box(out, cx + 2.0, y + 0.95, cz + 1.06, 1.2, 0.5, 0.06, "E8E8E2")
+
+
 def _helipad(out, cx=72.0, cz=8.0) -> None:
     _disc(out, cx, cz, 10.0, 0.10, BASE + 0.005, CONCRETE)
     _disc(out, cx, cz, 9.0, 0.03, BASE + 0.105, "5B5F61")
@@ -1055,13 +1130,19 @@ def _helipad(out, cx=72.0, cz=8.0) -> None:
     # Mangas de viento.
     _cyl(out, cx + 11.5, cz - 8.0, 0.10, 5.0, "D8D8D8")
     _box(out, cx + 12.6, BASE + 4.6, cz - 8.0, 2.0, 0.6, 0.6, "E86A3A")
-    # Dos casetas de tejado azul junto al helipuerto.
+    # Dos casetas de tejado azul junto al helipuerto (entrables).
     for bx, bz in ((84.0, -4.0), (84.0, 19.0)):
-        _box(out, bx, BASE + 1.4, bz, 5.0, 2.8, 4.6, WHITE)
+        _room(out, bx, bz, 5.0, 4.6, 2.8, WHITE, door_face="west",
+              door_w=2.2, door_h=2.2, t=0.25, floor_color=CONCRETE)
+        _door_trim(out, bx, bz, 5.0, 4.6, "west", door_w=2.2, door_h=2.2)
         _hip_roof(out, bx, bz, 4.6, 4.2, BASE + 2.8, ROOF_BLUE,
                   layers=2, overhang=0.9)
-        _arch_panel(out, bx, bz - 2.31, BASE + 0.15, 2.0, 2.2,
-                    ARCH_DARK, face="north", depth=0.12)
+        _box(out, bx + 1.2, BASE + 0.45, bz - 1.2, 1.2, 0.8, 1.2,
+             "4B4D4E")
+        _light(out, bx, BASE + 2.45, bz, "E8F0F4", rng=6, intensity=0.9)
+
+    # Helicóptero aparcado en la plataforma.
+    _helicopter(out, cx, cz + 0.5)
 
 
 def _tennis(out, cx=38.0, cz=32.0) -> None:
@@ -1115,14 +1196,96 @@ def _sundial(out, cx=0.0, cz=-12.0) -> None:
 # ---------------------------------------------------------------------------
 
 
+def _playground(out, cx=8.0, cz=54.0) -> None:
+    """Zona infantil junto al camino de la playa: arenero, columpios, tobogán."""
+    # Arenero con borde de madera.
+    _box(out, cx - 2.0, BASE + 0.03, cz + 6.0, 8.0, 0.06, 5.0, SAND_LIGHT)
+    for dx in (-6.0, 2.0):
+        _box(out, cx + dx, BASE + 0.22, cz + 6.0, 0.35, 0.44, 5.4, WOOD)
+    for dz in (-2.5, 2.5):
+        _box(out, cx - 2.0, BASE + 0.22, cz + 6.0 + dz, 8.4, 0.44, 0.35,
+             WOOD)
+    # Castillo de arena y cubo.
+    _box(out, cx - 2.5, BASE + 0.35, cz + 5.6, 1.6, 0.60, 1.6, SAND)
+    _box(out, cx - 2.5, BASE + 0.72, cz + 5.6, 0.9, 0.30, 0.9, SAND_WET)
+    _box(out, cx + 0.2, BASE + 0.26, cz + 6.5, 0.7, 0.36, 0.7, "E05A3A")
+    # Columpios: dos postes y travesaño.
+    sx, sz = cx + 4.5, cz - 2.0
+    for px in (sx - 2.6, sx + 2.6):
+        for pz in (sz - 1.4, sz + 1.4):
+            _cyl(out, px, pz, 0.10, 3.1, METAL_GRAY,
+                 bottom=BASE)
+    _box(out, sx, BASE + 3.05, sz, 6.0, 0.16, 0.16, METAL_GRAY)
+    for ox in (-1.3, 1.3):
+        for cz2 in (sz - 0.55, sz + 0.55):
+            _box(out, sx + ox + cz2 * 0.0, BASE + 2.25, cz2,
+                 0.05, 1.55, 0.05, "8A8F92")
+        _box(out, sx + ox, BASE + 1.45, sz, 0.75, 0.10, 0.55, "C0442E")
+    # Tobogán: torre, escalera y rampa.
+    tx, tz = cx - 4.0, cz - 3.0
+    for px in (tx - 1.0, tx + 1.0):
+        for pz in (tz - 1.0, tz + 1.0):
+            _cyl(out, px, pz, 0.09, 2.5, WOOD_DARK, bottom=BASE)
+    _box(out, tx, BASE + 2.35, tz, 2.5, 0.16, 2.5, WOOD)
+    for i in range(5):
+        _box(out, tx - 1.7, BASE + 0.30 + i * 0.42, tz + 0.9,
+             0.75, 0.10, 0.5, WOOD_LIGHT)
+    _box_rot(out, tx + 1.8, BASE + 1.25, tz + 0.2, 4.4, 0.14, 1.1,
+             "E0A23A", rot=(0, 0, -30))
+    _box(out, tx + 1.8, BASE + 0.55, tz + 0.2, 4.4, 0.08, 0.10,
+         "C9862A", yaw=0)
+    # Balancín.
+    bx = cx + 0.5
+    _cyl(out, bx, cz + 1.2, 0.16, 0.55, METAL_GRAY, bottom=BASE)
+    _box_rot(out, bx, BASE + 0.72, cz + 1.2, 4.6, 0.16, 0.5,
+             "3C7A4A", rot=(0, 0, 8))
+    for ox in (-2.0, 2.0):
+        _box(out, bx + ox, BASE + 0.56, cz + 1.2, 0.5, 0.08, 0.5,
+             WOOD_DARK)
+    # Banco para adultos.
+    _box(out, cx + 5.5, BASE + 0.48, cz + 4.5, 3.0, 0.18, 0.8, WOOD)
+    _box(out, cx + 5.5, BASE + 0.78, cz + 4.85, 3.0, 0.55, 0.12, WOOD)
+    for dx in (-1.2, 1.2):
+        _cyl(out, cx + 5.5 + dx, cz + 4.5, 0.09, 0.48, METAL_GRAY,
+             bottom=BASE)
+    _light(out, cx + 6.0, BASE + 3.2, cz + 2.0, "FFE3B0", rng=10,
+           intensity=0.9)
+
+
+def _figures(out) -> None:
+    """Figuras humanas: Epstein en el templo y niños jugando."""
+    # Epstein en la terraza del templo.
+    _person(out, TEMPLE_CX + 6.0, TEMPLE_CZ + 2.5, BASE + TEMPLE_LIFT + 0.06,
+            skin="D8A87C", shirt="2B3550", pants="2B3550",
+            yaw=185.0, scale=1.02, hair="C9C4BA")
+    # Epstein junto a la piscina.
+    _person(out, 14.0, -47.0, BASE, skin="D8A87C", shirt="2B3550",
+            pants="1E2738", yaw=210.0, scale=1.0, hair="C9C4BA")
+    # Niños en el parque.
+    for x, z, shirt, pants, yaw in (
+        (6.0, 57.0, "F2B233", "3F6FB5", 210.0),
+        (8.5, 58.0, "4FA36A", "C75B4A", 150.0),
+        (13.0, 52.0, "E06A8A", "2F5FA6", 90.0),
+        (4.5, 60.0, "6FA8DC", "E0B23A", 20.0),
+    ):
+        _child(out, x, z, BASE, shirt=shirt, pants=pants, yaw=yaw)
+    # Niños en la playa, junto al castillo de arena.
+    _child(out, 30.0, 76.0, BASE, shirt="F2B233", pants="3C7A4A",
+           yaw=200.0)
+    _child(out, 27.5, 78.0, BASE, shirt="E07A5F", pants="2F5FA6",
+           yaw=120.0)
+
+
 def _beach(out) -> None:
-    # Cabañas azules de playa.
+    # Cabañas azules de playa (entrables, con luz interior).
     for bx, bz in ((18.0, 80.0), (40.0, 82.0)):
-        _box(out, bx, BASE + 1.25, bz, 4.6, 2.5, 4.0, WHITE)
+        _room(out, bx, bz, 4.6, 4.0, 2.5, WHITE, door_face="north",
+              door_w=2.0, door_h=2.1, t=0.24, floor_color=WOOD_LIGHT)
+        _door_trim(out, bx, bz, 4.6, 4.0, "north", door_w=2.0, door_h=2.1)
         _hip_roof(out, bx, bz, 4.2, 3.6, BASE + 2.5, ROOF_BLUE,
                   layers=2, overhang=0.8)
-        _arch_panel(out, bx, bz - 2.02, BASE + 0.1, 2.0, 2.1,
-                    ARCH_DARK, face="north", depth=0.12)
+        _box(out, bx, BASE + 0.45, bz + 1.0, 1.8, 0.42, 1.8, WHITE)
+        _light(out, bx, BASE + 2.2, bz, "FFE3B0", rng=5, intensity=0.8)
         # Tumbonas.
         for dx in (-1.8, 0.0, 1.8):
             _box(out, bx + dx, BASE + 0.3, bz + 3.0, 0.9, 0.16, 2.2,
@@ -1348,6 +1511,37 @@ def _details(out) -> None:
 # ---------------------------------------------------------------------------
 
 
+def _easter_eggs(out) -> None:
+    """Detalles ocultos y guiños repartidos por la isla."""
+    # Botella con mensaje en la arena.
+    bx, bz = 54.0, 63.0
+    _box(out, bx, BASE + 0.22, bz, 1.30, 0.34, 0.34, "4E7F5A",
+         yaw=24)
+    _box(out, bx + 0.80, BASE + 0.22, bz + 0.36, 0.35, 0.22, 0.22,
+         "6FA36A", yaw=24)
+    _box(out, bx - 0.25, BASE + 0.40, bz - 0.12, 0.80, 0.05, 0.16,
+         "F2E8CE", yaw=24)
+    # Sandalia perdida.
+    _box(out, bx + 4.0, BASE + 0.12, bz + 2.0, 0.70, 0.10, 0.26,
+         "E05A3A", yaw=-20)
+    _box(out, bx + 4.1, BASE + 0.20, bz + 2.0, 0.55, 0.08, 0.18,
+         "C44A2E", yaw=-20)
+    # Pato de goma en la piscina.
+    dx, dz = 26.0, -52.0
+    _sphere(out, dx, BASE + 0.30, dz, 0.30, "F2C230")
+    _sphere(out, dx + 0.20, BASE + 0.52, dz, 0.20, "F2C230")
+    _box(out, dx + 0.40, BASE + 0.50, dz, 0.22, 0.09, 0.14, "E07A2E")
+    _sphere(out, dx + 0.22, BASE + 0.56, dz + 0.10, 0.035, "101010")
+    # Custard escondido tras el seto del templo.
+    out.append(S.MapObject("custard", [-118.0, BASE + 0.45, 72.0],
+                           [0, 0, 0], [1, 1, 1], {}))
+    # Mensaje grabado en una roca de la playa oeste.
+    _box(out, -46.0, BASE + 0.20, 90.0, 1.6, 0.35, 1.1, STONE,
+         yaw=15)
+    _text(out, -46.0, BASE + 0.55, 90.4, "SS", "B13A2C", yaw=180,
+          scale=(0.7, 0.7, 0.7))
+
+
 def build_epstein_island(spec: dict | None = None) -> list:
     """Construye la isla completa y devuelve la lista de MapObject."""
     spec = spec or {}
@@ -1364,6 +1558,8 @@ def build_epstein_island(spec: dict | None = None) -> list:
     _hedges(out)
     _temple(out)
     _residences(out)
+    _playground(out)
+    _figures(out)
     _dock(out)
     _helipad(out)
     _tennis(out)
@@ -1371,6 +1567,7 @@ def build_epstein_island(spec: dict | None = None) -> list:
     _vegetation(out)
     _neighbour_island(out)
     _details(out)
+    _easter_eggs(out)
 
     if ox or oz:
         for obj in out:

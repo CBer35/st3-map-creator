@@ -37,7 +37,7 @@ Tu objetivo no es solo que el mapa valide: es que **se vea como un lugar real**,
    - planta de casa: 3–6 m,
    - árbol: 5–12 m,
    - camino: 2,5–5 m de ancho.
-5. Crea con `create_map` (o un atajo como `create_grove_street`).
+5. Crea con `create_map` (o un atajo como `create_grove_street`). Los mapas nuevos llevan **`vehicles=yes` por defecto**; no lo desactives salvo que el usuario lo pida.
 6. `validate_map`.
 7. `render_map` en `iso` y `first` para revisar el resultado.
 8. Corrige y repite hasta que no haya errores, avisos ni objetos flotantes.

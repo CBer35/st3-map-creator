@@ -42,8 +42,10 @@ superficie grande usa color plano.
 ### Isla de Epstein — Little St. James
 
 Recreación libre del Caribe: templo de rayas azules y blancas sobre un podio de
-piedra con cripta, residencia principal, piscina, cabañas, muelle, yate,
-helipuerto, pista de tenis, playas y una isla vecina al fondo.
+piedra con **cripta secreta y cámara de oro**, residencia principal, piscina,
+cabañas accesibles, muelle, yate, helipuerto con helicóptero, pista de tenis,
+playa con zona infantil, huevos de pascua repartidos y una isla vecina al fondo.
+Los vehículos están activados.
 
 | Portada | Vista superior | Perspectiva |
 |---|---|---|
@@ -328,8 +330,9 @@ python3 cli.py self-test       # ejemplos + generadores + round-trip
   `.txt` en la carpeta que se le indique, comprueba que se parsean sin errores.
 - `Caleta del Faro`: 729 objetos, `ok=true`, sin avisos; las 34 texturas usadas
   existen en `textures.json`.
-- `Isla de Epstein`: 2726 objetos, `ok=true`; templo sobre podio de piedra con
-  cripta interior y escalinata.
+- `Isla de Epstein`: 3060 objetos, `ok=true`; templo iluminado sobre podio de
+  piedra con cripta y nicho secreto, cabañas y casetas entrables, helicóptero,
+  parque infantil, figuras, huevos de pascua y vehículos activados.
 - `Grove Street`: 2897 objetos, `ok=true`.
 - El visor exporta PNG sin Pillow ni dependencias externas (solo `zlib`).
 

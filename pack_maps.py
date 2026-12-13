@@ -71,8 +71,9 @@ MAPS: dict[str, dict[str, Any]] = {
                   "fov": 64.0},
         "facts": [
             "Recreación libre de Little St. James (islas Vírgenes, Caribe).",
-            "Templo de rayas azules y blancas con puerta arqueada y laberinto.",
-            "Residencia principal, piscina, cabañas, muelle, yate y helipuerto.",
+            "Templo accesible e iluminado sobre podio de piedra, con cripta y cámara secreta.",
+            "Residencia, piscina, cabañas y casetas entrables; helipuerto con helicóptero.",
+            "Parque infantil, playa rosada, pista de tenis, huevos de pascua y vehículos.",
         ],
     },
     "village": {

@@ -19,6 +19,14 @@
 - `island.py`: el templo ahora se apoya en un **podio de piedra de 37×37** con
   escalinata norte y **cripta interior** (cajas, archivo, cámara acorazada,
   luces frías). La isla pasa a 2 726 objetos.
+- Enriquecimiento posterior: **templo iluminado y accesible**, cripta con
+  **nicho secreto** (oro + custard), residencia/cabañas/casetas del muelle y
+  del helipuerto **entrables**, **helicóptero** en la plataforma, **parque
+  infantil** (arenero, columpios, tobogán, balancín), **6 figuras** (Epstein y
+  niños), **huevos de pascua** (botella, sandalia, pato de goma, custard,
+  roca grabada), **caminos más anchos** y rutas nuevas. La isla pasa a
+  **3 060 objetos** y los vehículos quedan activados por defecto en todos los
+  mapas nuevos.
 - El visor resuelve `tex=` a un color medio con corrección gamma para que las
   previsualizaciones no salgan ennegrecidas.
 - Se empaquetaron portadas/vistas de `Caleta del Faro` y se regeneró la isla.
@@ -324,6 +332,11 @@ Trabajo principal terminado. Pendientes opcionales:
   Añadidos `cli.py island`, `examples/island_spec.json` y la herramienta MCP
   `create_epstein_island`. Mapa instalado con 2323 objetos, `ok=true`, sin
   avisos y round-trip 2323 → 2323. Renders y paquete revisados.
+- 2026-12-13: Isla enriquecida y accesible: templo iluminado, cripta con nicho
+  secreto, residencia/cabañas/casetas entrables, helicóptero, parque infantil,
+  figuras, huevos de pascua, caminos más anchos y rutas nuevas. Instalada con
+  **3060 objetos**, `ok=true`, round-trip 3060 → 3060. Los mapas nuevos se
+  crean con **vehículos activados por defecto** (`--no-vehicles` para quitarlos).
 
 ## 8. Resultado final y comandos
 
