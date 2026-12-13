@@ -43,6 +43,12 @@ SAND_PINK = "E7C9B4"
 GRASS = "6E884B"
 GRASS_DRY = "89945A"
 GRASS_DARK = "57703D"
+OLD_GRASS = "657534"
+DIRT = "9E8B6F"
+DIRT_DARK = "6D5D49"
+ROCK_GROUND = "7A7364"
+GRASS_TUFT = "667E11"
+FERN_TUFT = "55613E"
 HEDGE = "2E4A2A"
 HEDGE_LIGHT = "3A5C34"
 
@@ -67,6 +73,9 @@ GLASS = "2A3E4A"
 WOOD = "8A6B48"
 WOOD_DARK = "5F4630"
 WOOD_LIGHT = "B08C60"
+BRICK_WALL = "A0523C"
+STONE_WALL = "9A9487"
+LOG_WALL = "7A5C3E"
 
 PATH = "E9E0C9"
 PATH_EDGE = "D6C9AA"
@@ -83,6 +92,60 @@ PALM_LEAF2 = "4F9142"
 TREE = "3F7134"
 BUSH = "4F7A3A"
 
+# Pintura blanca/azul para vehículos: no se sustituye por textura de muro.
+PAINT_WHITE = "F1EDE1"
+PAINT_BLUE = "2C5C93"
+
+# Materiales verificados del juego. Cada constante de color de superficie se
+# traduce a una textura real; los colores planos quedan solo para el templo,
+# el agua, la pintura de los vehículos y pequeños adornos.
+MATERIAL_TEXTURES = {
+    SAND: "Sand_01",
+    SAND_LIGHT: "Sand_02",
+    SAND_WET: "Sand_01",
+    SAND_PINK: "Sand_02",
+    GRASS: "Grass",
+    GRASS_DRY: "DryGrass_02",
+    GRASS_DARK: "Grass2",
+    OLD_GRASS: "Old_Grass",
+    DIRT: "Dirt_1A",
+    DIRT_DARK: "dirt",
+    ROCK_GROUND: "Rock_Ground_1A1",
+    GRASS_TUFT: "SGrass_01",
+    FERN_TUFT: "DetailGrass_01",
+    HEDGE: "BushB_A",
+    HEDGE_LIGHT: "BushA_A",
+    TREE: "BushC_A",
+    BUSH: "FernA_A",
+    PALM_TRUNK: "Log_A",
+    PALM_LEAF: "BushC_A",
+    PALM_LEAF2: "BushA_A",
+    STONE: "RockMedium_A_A",
+    STONE_DARK: "Rock3",
+    STONE_GRAY: "Rock1",
+    CONCRETE: "Concrete_Ground_1A",
+    PATH: "Sand_02",
+    PATH_EDGE: "Sand_01",
+    ASPHALT: "Pavement",
+    WOOD: "Wood1",
+    WOOD_DARK: "Wood2",
+    BRICK_WALL: "Bricks2",
+    STONE_WALL: "TI_StoneWall_Dif",
+    LOG_WALL: "LogWall_A",
+    WOOD_LIGHT: "WoodFloor_A",
+    ARCH_WOOD: "Wood1",
+    ARCH_DARK: "Wood2",
+    WHITE: "T_Concrete_Plates_D",
+    CREAM: "Concrete_Ground_1A",
+    TRIM: "T_Concrete_Plates_D",
+    ROOF_BLUE: "bluemetal",
+    ROOF_BLUE_DARK: "Metal roof",
+    TEMPLE_ROOF: "Roof_A",
+    TEMPLE_ROOF_DARK: "TI_Wood_Roof",
+    METAL_GRAY: "Metal3",
+    GLASS: "Glass_A",
+}
+
 BASE = 0.17  # cota superior del césped de la isla
 TEMPLE_CX = -92.0
 TEMPLE_CZ = 60.0
@@ -94,24 +157,65 @@ TEMPLE_LIFT = 3.0  # el templo se alza sobre un podio con cripta secreta
 # ---------------------------------------------------------------------------
 
 
-def _box(out, x, y, z, sx, sy, sz, color, yaw=0.0):
-    out.append(S.make_box(x, y, z, sx, sy, sz, color, rot=(0, yaw, 0)))
+def _material(color, size=1.0, tex=None, tile=None):
+    """Devuelve (col, tex, tile) sustituyendo materiales por texturas."""
+    if tex is None and color in MATERIAL_TEXTURES:
+        tex = MATERIAL_TEXTURES[color]
+        color = None
+    if tex is not None and tile is None:
+        tile = max(1.0, round(max(size, 1.0) / 6.0, 2))
+    return color, tex, tile
 
 
-def _box_rot(out, x, y, z, sx, sy, sz, color, rot=(0, 0, 0)):
-    out.append(S.make_box(x, y, z, sx, sy, sz, color, rot=rot))
+def _box(out, x, y, z, sx, sy, sz, color, yaw=0.0, *, tex=None, tile=None):
+    col, tex, tile = _material(color, max(sx, sy, sz), tex, tile)
+    out.append(S.make_box(x, y, z, sx, sy, sz, col,
+                          rot=(0, yaw, 0), tex=tex, tile=tile))
 
 
-def _disc(out, x, z, radius, height, bottom, color):
-    out.append(S.make_cylinder(x, z, radius, height, color, bottom=bottom))
+def _box_rot(out, x, y, z, sx, sy, sz, color, rot=(0, 0, 0), *,
+             tex=None, tile=None):
+    col, tex, tile = _material(color, max(sx, sy, sz), tex, tile)
+    out.append(S.make_box(x, y, z, sx, sy, sz, col, rot=rot,
+                          tex=tex, tile=tile))
 
 
-def _cyl(out, x, z, radius, height, color, bottom=BASE):
-    out.append(S.make_cylinder(x, z, radius, height, color, bottom=bottom))
+def _disc(out, x, z, radius, height, bottom, color, *, tex=None, tile=None):
+    col, tex, tile = _material(color, max(radius * 2.0, height), tex, tile)
+    out.append(S.make_cylinder(x, z, radius, height, col, bottom=bottom,
+                               tex=tex, tile=tile))
 
 
-def _sphere(out, x, y, z, radius, color):
-    out.append(S.make_sphere(x, y, z, radius, color))
+def _cyl(out, x, z, radius, height, color, bottom=BASE, *, tex=None,
+         tile=None):
+    col, tex, tile = _material(color, max(radius * 2.0, height), tex, tile)
+    out.append(S.make_cylinder(x, z, radius, height, col, bottom=bottom,
+                               tex=tex, tile=tile))
+
+
+def _sphere(out, x, y, z, radius, color, *, tex=None, tile=None):
+    col, tex, tile = _material(color, radius * 2.0, tex, tile)
+    out.append(S.make_sphere(x, y, z, radius, col, tex=tex, tile=tile))
+
+
+def _ellipsoid(out, x, y, z, sx, sy, sz, color, rot=(0, 0, 0), *,
+               tex=None, tile=None):
+    """Esfera escala­da y rotada: hojas, copas y rocas redondeadas."""
+    col, tex, tile = _material(color, max(sx, sy, sz), tex, tile)
+    obj = S.make_sphere(x, y, z, 1.0, col, tex=tex, tile=tile)
+    obj.scale = [sx, sy, sz]
+    obj.rot = list(rot)
+    out.append(obj)
+
+
+def _dome(out, x, z, radius, height, color=GRASS, *, tex=None, tile=None,
+          base=BASE):
+    """Colina suave: media esfera achatada y texturada."""
+    col, tex, tile = _material(color, max(radius * 2.0, height * 2.0),
+                               tex, tile)
+    obj = S.make_sphere(x, base, z, 1.0, col, tex=tex, tile=tile)
+    obj.scale = [radius * 2.0, height * 2.0, radius * 2.0]
+    out.append(obj)
 
 
 def _text(out, x, y, z, value, color=WHITE, *, yaw=0.0, scale=(2.2, 2.2, 2.2)):
@@ -187,6 +291,16 @@ ISLAND_DISCS = [
 ]
 
 
+def _soft_patch(out, x, z, radius, bottom, color) -> None:
+    """Mancha irregular hecha de varios discos solapados."""
+    for k, (ox, oz, rf) in enumerate((
+        (0.00, 0.00, 0.72), (0.52, 0.30, 0.44),
+        (-0.42, 0.36, 0.40), (0.16, -0.48, 0.36),
+    )):
+        _disc(out, x + ox * radius, z + oz * radius, radius * rf,
+              0.010, bottom + k * 0.0004, color)
+
+
 def _terrain(out) -> None:
     # Mar profundo (plano que encuadra la isla y su vecina).
     _box(out, 0.0, -0.12, 0.0, 560.0, 0.10, 560.0, OCEAN_DEEP)
@@ -218,7 +332,17 @@ def _terrain(out) -> None:
         (-12, 8, 22), (44, 12, 16), (-52, -38, 14), (18, -30, 15),
         (-84, 34, 12), (58, 40, 10), (8, 48, 12),
     ):
-        _disc(out, x, z, r, 0.012, 0.185, GRASS_DRY)
+        _soft_patch(out, x, z, r, 0.185, GRASS_DRY)
+
+    # Manchas de tierra, roca y hierba vieja: el suelo deja de ser verde plano.
+    for x, z, r, color in (
+        (-58, 16, 10, DIRT), (62, -16, 9, DIRT_DARK),
+        (-34, 48, 8, OLD_GRASS), (86, 42, 7, ROCK_GROUND),
+        (-96, 6, 6, DIRT), (16, -26, 7, OLD_GRASS),
+        (-18, 62, 6, DIRT_DARK), (44, -58, 8, ROCK_GROUND),
+        (-116, 30, 5, GRASS_DRY), (30, 18, 6, DIRT),
+    ):
+        _soft_patch(out, x, z, r, 0.188, color)
 
     # Rocas en la orilla.
     for i, (x, z, r) in enumerate(ISLAND_DISCS):
@@ -240,6 +364,38 @@ def _terrain(out) -> None:
     for i, (x, z) in enumerate(wave_spots):
         yaw = (i * 37) % 180
         _box(out, x, 0.005, z, 7.0 + (i % 4) * 2.5, 0.02, 0.7, WAVE, yaw=yaw)
+
+
+def _hills(out) -> None:
+    """Colinas suaves y texturadas, sin tapar caminos ni edificios."""
+    hills = [
+        (-68.0, 6.0, 18.0, 1.15, GRASS),
+        (58.0, -22.0, 16.0, 0.95, GRASS_DARK),
+        (-38.0, 54.0, 15.0, 0.90, GRASS),
+        (84.0, 46.0, 13.0, 0.80, GRASS_DRY),
+        (-99.0, 8.0, 12.0, 0.70, GRASS),
+    ]
+    for i, (x, z, radius, height, tex_color) in enumerate(hills):
+        _dome(out, x, z, radius, height, tex_color)
+        # Lóbulos secundarios: la colina no es un círculo perfecto.
+        for k, (ox, oz, rf, hf) in enumerate((
+            (0.55, -0.32, 0.58, 0.62), (-0.48, 0.38, 0.50, 0.55),
+        )):
+            _dome(out, x + ox * radius, z + oz * radius,
+                  radius * rf, height * hf,
+                  GRASS_DARK if k % 2 else tex_color)
+        # Roquedos y matas en la ladera para que la colina no quede lisa.
+        for k in range(3):
+            ang = math.radians(35.0 + i * 41.0 + k * 118.0)
+            rr = radius * (0.45 + 0.16 * k)
+            rx = x + math.cos(ang) * rr
+            rz = z + math.sin(ang) * rr
+            s = 1.1 + 0.35 * ((i + k) % 3)
+            _ellipsoid(out, rx, BASE + height * 0.42, rz,
+                       s * 1.7, s * 0.75, s * 1.25, ROCK_GROUND,
+                       rot=(0, ang * 57.3, 6))
+        _bush(out, x + radius * 0.18, z - radius * 0.12, 0.9,
+              BUSH, base=BASE + height * 0.72)
 
 
 # ---------------------------------------------------------------------------
@@ -406,7 +562,7 @@ def _temple_podium(out, cx=TEMPLE_CX, cz=TEMPLE_CZ) -> None:
              0.5, 3.1, 9.6, STONE)
 
     # ---- Cripta interior ----
-    _box(out, cx, floor_y + 0.20, cz, 34.0, 0.10, 34.0, "6E6455")
+    _box(out, cx, floor_y + 0.20, cz, 34.0, 0.10, 34.0, STONE_DARK)
     # Pasillo y umbral de entrada.
     _box(out, cx, floor_y + 0.16, cz + half - 1.6, 3.4, 0.10, 3.2, "7A6E5C")
     _box(out, cx, floor_y + 2.44, cz + half - 0.55, door_w + 0.6, 0.24,
@@ -485,7 +641,7 @@ def _temple(out, cx=TEMPLE_CX, cz=TEMPLE_CZ) -> None:
     start = len(out)
     # Terraza de mármol blanco.
     _box(out, cx, BASE + 0.05, cz, 36.0, 0.10, 36.0, TEMPLE_WHITE)
-    _box(out, cx, BASE + 0.11, cz, 35.0, 0.06, 35.0, "F8F6EF")
+    _box(out, cx, BASE + 0.11, cz, 35.0, 0.06, 35.0, CONCRETE)
 
     # Laberinto rojo y blanco frente a la puerta (norte).
     for i, size in enumerate((20.0, 16.5, 13.0, 9.5)):
@@ -563,9 +719,9 @@ def _temple(out, cx=TEMPLE_CX, cz=TEMPLE_CZ) -> None:
     _box(out, east_x + 0.18, BASE + 1.5 + 2.9, cz, 0.18, 0.28, 5.8, TRIM)
 
     # Interior: suelo, alfombra, piano, biblioteca y despacho.
-    _box(out, cx, BASE + 1.03, cz, 17.0, 0.10, 17.0, "D9CBB0")
-    _box(out, cx, BASE + 1.09, cz + 1.0, 11.0, 0.03, 9.0, "6E2F35")
-    _box(out, cx, BASE + 1.11, cz + 1.0, 9.0, 0.02, 7.0, "A64A44")
+    _box(out, cx, BASE + 1.03, cz, 17.0, 0.10, 17.0, WOOD_LIGHT)
+    _box(out, cx, BASE + 1.09, cz + 1.0, 11.0, 0.03, 9.0, None, tex="carpet")
+    _box(out, cx, BASE + 1.11, cz + 1.0, 9.0, 0.02, 7.0, None, tex="carpet")
     # Piano de cola.
     _box(out, cx - 4.5, BASE + 1.55, cz - 2.7, 4.0, 0.75, 2.4, "141414")
     _box(out, cx - 4.5, BASE + 1.98, cz - 2.7, 4.4, 0.14, 2.7, "1F1F1F",
@@ -741,7 +897,7 @@ def _interior_residence(out, cx=-15.0, cz=-58.0, w=26.0, d=16.0,
     """Salón, comedor, mezzanine y estudio de la residencia principal."""
     y0 = BASE + 0.12
     # Alfombra del salón.
-    _box(out, cx - 5.0, y0 + 0.02, cz + 3.0, 10.0, 0.03, 6.4, "7A2F35")
+    _box(out, cx - 5.0, y0 + 0.02, cz + 3.0, 10.0, 0.03, 6.4, None, tex="carpet")
     _box(out, cx - 5.0, y0 + 0.045, cz + 3.0, 8.6, 0.02, 5.2, "A64A44")
     # Dos sofás enfrentados y mesa de centro.
     for sz, back in ((cz + 0.4, 1), (cz + 5.8, -1)):
@@ -839,10 +995,10 @@ def _interior_residence(out, cx=-15.0, cz=-58.0, w=26.0, d=16.0,
 def _main_residence(out, cx=-15.0, cz=-58.0) -> None:
     w, d, h = 26.0, 16.0, 5.4
     # Jardín y plataforma.
-    _box(out, cx, BASE + 0.025, cz, w + 10, 0.05, d + 12, "DCD2B8")
+    _box(out, cx, BASE + 0.025, cz, w + 10, 0.05, d + 12, CONCRETE)
     # Cuerpo hueco de piedra, con puerta abierta al sur.
     _room(out, cx, cz, w, d, h, STONE, door_face="south",
-          door_w=4.2, door_h=3.8, t=0.7, floor_color="B9A98A")
+          door_w=4.2, door_h=3.8, t=0.7, floor_color=WOOD_LIGHT)
     _box(out, cx, BASE + 0.30, cz, w + 0.5, 0.60, d + 0.5, STONE_DARK)
     _door_trim(out, cx, cz, w, d, "south", door_w=4.2, door_h=3.8)
     # Tejado azul a cuatro aguas.
@@ -899,9 +1055,9 @@ def _pool_area(out, cx=20.0, cz=-55.0) -> None:
     _box(out, cx, BASE + 0.205, cz, 15.0, 0.02, 6.2, "6FD0E4")
     # Bordillo.
     for sx in (-9.2, 9.2):
-        _box(out, cx + sx, BASE + 0.16, cz, 0.6, 0.14, 9.0, "E4DECD")
+        _box(out, cx + sx, BASE + 0.16, cz, 0.6, 0.14, 9.0, STONE)
     for sz in (-4.7, 4.7):
-        _box(out, cx, BASE + 0.16, cz + sz, 18.6, 0.14, 0.6, "E4DECD")
+        _box(out, cx, BASE + 0.16, cz + sz, 18.6, 0.14, 0.6, STONE)
     # Escalera dentro del agua.
     for i in range(3):
         _box(out, cx - 6.5 + i * 0.9, BASE + 0.08, cz + 4.1, 0.8, 0.06,
@@ -943,9 +1099,10 @@ def _pool_area(out, cx=20.0, cz=-55.0) -> None:
         _box(out, ux, BASE + 3.14, uz, 3.4, 0.10, 3.4, "4FA3B8")
 
 
-def _villa(out, cx, cz, w=13.0, d=9.0, h=3.6, roof=ROOF_BLUE) -> None:
+def _villa(out, cx, cz, w=13.0, d=9.0, h=3.6, roof=ROOF_BLUE,
+           wall=WHITE) -> None:
     # Casa hueca con puerta abierta al sur: se puede entrar.
-    _room(out, cx, cz, w, d, h, WHITE, door_face="south",
+    _room(out, cx, cz, w, d, h, wall, door_face="south",
           door_w=2.6, door_h=2.5, t=0.4, floor_color=WOOD_LIGHT)
     _box(out, cx, BASE + 0.18, cz, w + 0.4, 0.36, d + 0.4, CREAM)
     _door_trim(out, cx, cz, w, d, "south", door_w=2.6, door_h=2.5)
@@ -968,7 +1125,7 @@ def _villa(out, cx, cz, w=13.0, d=9.0, h=3.6, roof=ROOF_BLUE) -> None:
         _window(out, cx + w / 2.0 + 0.02, BASE + 1.8, cz + vz, 1.8, 1.8,
                 face="east")
     # Interior: cama, mesilla, alfombra y mesa.
-    _box(out, cx, BASE + 0.16, cz, w - 1.2, 0.04, d - 1.2, "8E5B4A")
+    _box(out, cx, BASE + 0.16, cz, w - 1.2, 0.04, d - 1.2, None, tex="carpet")
     _box(out, cx + w / 2.0 - 2.1, BASE + 0.55, cz - 1.8, 2.2, 0.55, 3.2,
          WHITE)
     _box(out, cx + w / 2.0 - 2.1, BASE + 0.95, cz - 2.8, 2.0, 0.30, 0.9,
@@ -990,14 +1147,15 @@ def _villa(out, cx, cz, w=13.0, d=9.0, h=3.6, roof=ROOF_BLUE) -> None:
 def _residences(out) -> None:
     _main_residence(out)
     _pool_area(out)
-    _villa(out, 24.0, -82.0, 14.0, 9.0, 3.8)
-    _villa(out, -49.0, -72.0, 12.0, 8.0, 3.4)
-    _villa(out, -58.0, -12.0, 11.0, 8.0, 3.2, ROOF_BLUE_DARK)
+    _villa(out, 24.0, -82.0, 14.0, 9.0, 3.8, wall=BRICK_WALL)
+    _villa(out, -49.0, -72.0, 12.0, 8.0, 3.4, wall=STONE_WALL)
+    _villa(out, -58.0, -12.0, 11.0, 8.0, 3.2, ROOF_BLUE_DARK,
+           wall=LOG_WALL)
     # Casetas de servicio (sheds) al suroeste de la residencia.
     for i, (sx, sz) in enumerate(((-33.0, -76.0), (-26.0, -78.0))):
-        _box(out, sx, BASE + 1.3, sz, 5.0, 2.6, 4.0, "4E7F86")
-        _box(out, sx, BASE + 2.7, sz, 5.4, 0.3, 4.4, "3E6B72")
-        _box(out, sx, BASE + 0.95, sz + 2.02, 2.4, 2.1, 0.12, "B8C8C8")
+        _box(out, sx, BASE + 1.3, sz, 5.0, 2.6, 4.0, WOOD_DARK)
+        _box(out, sx, BASE + 2.7, sz, 5.4, 0.3, 4.4, METAL_GRAY)
+        _box(out, sx, BASE + 0.95, sz + 2.02, 2.4, 2.1, 0.12, WOOD_LIGHT)
     # Kiosco/tienda junto al muelle (entrable).
     _room(out, -122.0, 4.0, 7.0, 5.0, 2.4, WHITE, door_face="south",
           door_w=2.6, door_h=2.1, t=0.32, floor_color=WOOD_LIGHT)
@@ -1058,11 +1216,11 @@ def _dock(out) -> None:
 
     # Yate blanco con franja azul.
     yx, yz = -160.0, 31.0
-    _box(out, yx, 0.55, yz, 21.0, 1.1, 5.4, WHITE)
+    _box(out, yx, 0.55, yz, 21.0, 1.1, 5.4, PAINT_WHITE)
     _box(out, yx, 0.35, yz, 18.0, 0.5, 4.4, "E6E2D6")
-    _box(out, yx, 1.12, yz, 20.2, 0.22, 5.5, ROOF_BLUE)
-    _box(out, yx - 1.0, 1.9, yz, 9.0, 1.5, 4.2, WHITE)
-    _box(out, yx - 1.0, 2.68, yz, 9.6, 0.22, 4.5, ROOF_BLUE)
+    _box(out, yx, 1.12, yz, 20.2, 0.22, 5.5, PAINT_BLUE)
+    _box(out, yx - 1.0, 1.9, yz, 9.0, 1.5, 4.2, PAINT_WHITE)
+    _box(out, yx - 1.0, 2.68, yz, 9.6, 0.22, 4.5, PAINT_BLUE)
     for wx in (-4.0, -1.0, 2.0):
         _window(out, yx - 1.0 + wx, 2.0, yz + 2.12, 1.6, 0.8,
                 color=GLASS, face="south")
@@ -1072,10 +1230,11 @@ def _dock(out) -> None:
 
     # Velero.
     sx, sz = -146.0, -48.0
-    _box(out, sx, 0.48, sz, 9.0, 0.8, 2.6, WHITE)
+    _box(out, sx, 0.48, sz, 9.0, 0.8, 2.6, PAINT_WHITE)
     _box(out, sx, 0.92, sz, 7.6, 0.26, 2.2, WOOD_LIGHT)
     _cyl(out, sx - 0.5, sz, 0.10, 9.5, "D8D8D8")
-    _box_rot(out, sx - 0.6, 5.6, sz, 0.12, 7.2, 3.2, TRIM, rot=(0, 0, 6))
+    _box_rot(out, sx - 0.6, 5.6, sz, 0.12, 7.2, 3.2, None,
+             tex="fabric 1", rot=(0, 0, 6))
     _box(out, sx, 8.7, sz, 0.10, 0.10, 3.4, "D8D8D8")
 
 
@@ -1094,14 +1253,14 @@ def _helicopter(out, cx: float, cz: float) -> None:
             _box(out, cx + px, y + 0.48, cz + sz, 0.12, 0.42, 0.12,
                  "4B4D4E")
     # Fuselaje, morro y cabina.
-    _box(out, cx, y + 1.25, cz, 5.0, 1.6, 2.1, WHITE)
-    _box(out, cx - 0.6, y + 2.05, cz, 3.8, 0.28, 1.9, ROOF_BLUE)
-    _box(out, cx + 2.45, y + 1.15, cz, 1.4, 1.15, 1.9, WHITE)
+    _box(out, cx, y + 1.25, cz, 5.0, 1.6, 2.1, PAINT_WHITE)
+    _box(out, cx - 0.6, y + 2.05, cz, 3.8, 0.28, 1.9, PAINT_BLUE)
+    _box(out, cx + 2.45, y + 1.15, cz, 1.4, 1.15, 1.9, PAINT_WHITE)
     _box(out, cx + 2.55, y + 1.45, cz, 1.0, 0.85, 1.7, GLASS)
-    _box(out, cx - 2.2, y + 1.15, cz, 0.8, 1.2, 1.9, WHITE)
+    _box(out, cx - 2.2, y + 1.15, cz, 0.8, 1.2, 1.9, PAINT_WHITE)
     # Cola.
-    _box(out, cx - 4.4, y + 1.35, cz, 4.2, 0.42, 0.45, WHITE)
-    _box(out, cx - 6.55, y + 1.75, cz, 0.55, 1.5, 0.35, ROOF_BLUE)
+    _box(out, cx - 4.4, y + 1.35, cz, 4.2, 0.42, 0.45, PAINT_WHITE)
+    _box(out, cx - 6.55, y + 1.75, cz, 0.55, 1.5, 0.35, PAINT_BLUE)
     _box(out, cx - 6.5, y + 2.05, cz, 0.12, 1.3, 0.10, "D8D8D8")
     # Rotor principal.
     _cyl(out, cx, cz, 0.14, 0.7, "4B4D4E", bottom=y + 2.15)
@@ -1109,14 +1268,14 @@ def _helicopter(out, cx: float, cz: float) -> None:
     _box(out, cx, y + 2.75, cz, 0.28, 0.10, 8.4, "2F3234")
     _sphere(out, cx, y + 2.85, cz, 0.22, "4B4D4E")
     # Detalles de color.
-    _box(out, cx, y + 0.62, cz, 4.6, 0.18, 2.18, ROOF_BLUE)
+    _box(out, cx, y + 0.62, cz, 4.6, 0.18, 2.18, PAINT_BLUE)
     _box(out, cx + 2.0, y + 0.95, cz + 1.06, 1.2, 0.5, 0.06, "E8E8E2")
 
 
 def _helipad(out, cx=72.0, cz=8.0) -> None:
     _disc(out, cx, cz, 10.0, 0.10, BASE + 0.005, CONCRETE)
-    _disc(out, cx, cz, 9.0, 0.03, BASE + 0.105, "5B5F61")
-    _disc(out, cx, cz, 8.3, 0.02, BASE + 0.13, "6B6F71")
+    _disc(out, cx, cz, 9.0, 0.03, BASE + 0.105, ASPHALT)
+    _disc(out, cx, cz, 8.3, 0.02, BASE + 0.13, CONCRETE)
     # Anillo blanco.
     for i in range(28):
         ang = math.radians(i * 360 / 28)
@@ -1316,43 +1475,55 @@ def _beach(out) -> None:
 
 
 def _palm(out, x, z, height=12.0, base=BASE, trunk=PALM_TRUNK) -> None:
-    _cyl(out, x, z, 0.34, height, trunk, bottom=base)
-    _cyl(out, x, z, 0.44, 0.9, _shade(trunk, 0.84),
-         bottom=base + height - 0.9)
+    # Tronco ligeramente curvado con textura de corteza.
+    _cyl(out, x, z, 0.34, height, None, bottom=base, tex="Log_A", tile=3.0)
+    _cyl(out, x, z, 0.44, 0.9, None, bottom=base + height - 0.9,
+         tex="Log_A", tile=2.0)
     top = base + height
-    for i in range(9):
-        ang = i * 40.0 + 10.0
-        rad = math.radians(ang)
-        fx = x + math.cos(rad) * 2.4
-        fz = z + math.sin(rad) * 2.4
-        _box_rot(out, fx, top + 0.5, fz, 4.6, 0.20, 0.85,
-                 PALM_LEAF if i % 2 == 0 else PALM_LEAF2,
-                 rot=(0, -ang, -16))
-    _sphere(out, x, top + 0.7, z, 0.80, PALM_LEAF)
+    # Dos coronas de frondas redondeadas (elipsoides), no tablones.
+    for ring, count, length, lift, droop in (
+        (0, 9, 5.4, 0.30, -20.0), (1, 7, 4.1, 0.78, -32.0),
+    ):
+        for i in range(count):
+            ang = i * (360.0 / count) + 9.0 + ring * 17.0
+            rad = math.radians(ang)
+            dist = 2.55 + ring * 0.55
+            fx = x + math.cos(rad) * dist
+            fz = z + math.sin(rad) * dist
+            leaf = PALM_LEAF if (i + ring) % 2 == 0 else PALM_LEAF2
+            _ellipsoid(out, fx, top + lift, fz, length, 0.52, 1.35, leaf,
+                       rot=(0, -ang, droop))
+    _sphere(out, x, top + 0.75, z, 0.80, PALM_LEAF)
     for i in range(3):
         ang = math.radians(i * 120.0)
         _sphere(out, x + math.cos(ang) * 0.75, top - 0.25,
                 z + math.sin(ang) * 0.75, 0.22, "6B4A2E")
 
 
-def _tree(out, x, z, height=7.0, radius=3.1, color=TREE) -> None:
-    _cyl(out, x, z, 0.48, height * 0.52, "6E5138", bottom=BASE)
-    cy = BASE + height * 0.52
+def _tree(out, x, z, height=7.0, radius=3.1, color=TREE,
+          base=BASE) -> None:
+    _cyl(out, x, z, 0.48, height * 0.58, None, bottom=base,
+         tex="Log_A", tile=2.5)
+    cy = base + height * 0.58
+    # Copas de esferas solapadas con texturas de vegetación distintas.
     _sphere(out, x, cy + radius * 0.55, z, radius, color)
-    _sphere(out, x + radius * 0.48, cy + radius * 1.10, z - radius * 0.2,
-            radius * 0.74, _shade(color, 1.12))
-    _sphere(out, x - radius * 0.50, cy + radius * 0.95, z + radius * 0.26,
-            radius * 0.70, _shade(color, 0.9))
-    _sphere(out, x + radius * 0.10, cy + radius * 1.55, z + radius * 0.1,
-            radius * 0.58, _shade(color, 1.05))
+    _sphere(out, x + radius * 0.52, cy + radius * 1.05, z - radius * 0.22,
+            radius * 0.78, HEDGE_LIGHT)
+    _sphere(out, x - radius * 0.55, cy + radius * 0.92, z + radius * 0.28,
+            radius * 0.74, BUSH)
+    _sphere(out, x + radius * 0.08, cy + radius * 1.50, z + radius * 0.10,
+            radius * 0.62, HEDGE)
+    _sphere(out, x - radius * 0.20, cy + radius * 0.25, z - radius * 0.55,
+            radius * 0.58, PALM_LEAF2)
 
 
-def _bush(out, x, z, scale=1.0, color=BUSH) -> None:
-    _sphere(out, x, BASE + 0.35 * scale, z, 0.7 * scale, color)
-    _sphere(out, x + 0.5 * scale, BASE + 0.28 * scale, z + 0.2 * scale,
-            0.5 * scale, _shade(color, 0.9))
-    _sphere(out, x - 0.45 * scale, BASE + 0.3 * scale, z - 0.2 * scale,
-            0.45 * scale, _shade(color, 1.1))
+def _bush(out, x, z, scale=1.0, color=BUSH, base=BASE) -> None:
+    _ellipsoid(out, x, base + 0.40 * scale, z, 1.5 * scale, 0.85 * scale,
+               1.25 * scale, color)
+    _sphere(out, x + 0.5 * scale, base + 0.28 * scale, z + 0.2 * scale,
+            0.5 * scale, HEDGE_LIGHT)
+    _sphere(out, x - 0.45 * scale, base + 0.30 * scale, z - 0.2 * scale,
+            0.45 * scale, BUSH)
 
 
 def _shade(color: str, factor: float) -> str:
@@ -1429,6 +1600,26 @@ def _vegetation(out) -> None:
         _bush(out, x, z, 0.8 + (i % 3) * 0.18,
               BUSH if i % 2 == 0 else HEDGE_LIGHT)
 
+    # Matas de hierba y helechos sueltos para que el césped no sea uniforme.
+    tufts = [
+        (-70, 12), (-64, 0), (-74, 20), (-60, 8), (-55, -2),
+        (52, -28), (64, -18), (50, -14), (68, -26), (60, -32),
+        (-44, 58), (-32, 50), (-46, 48), (-28, 60), (-40, 64),
+        (80, 52), (90, 44), (82, 38), (76, 56), (92, 52),
+        (-104, 12), (-94, 4), (-106, -2), (-96, 16), (-110, 8),
+        (-20, 30), (-10, 26), (0, 32), (8, 28), (18, 34),
+        (-58, 18), (-48, 38), (-42, 38), (-36, 10), (-26, 6),
+        (30, -8), (40, -2), (46, 8), (36, 12), (24, 4),
+        (-80, 46), (-72, 50), (-86, 54), (-78, 38), (-66, 44),
+        (10, -38), (18, -34), (26, -30), (34, -26), (8, -50),
+    ]
+    for i, (x, z) in enumerate(tufts):
+        sc = 0.85 + 0.25 * (i % 3)
+        color = FERN_TUFT if i % 4 == 0 else GRASS_TUFT
+        _ellipsoid(out, x, BASE + 0.30 * sc, z,
+                   1.5 * sc, 0.65 * sc, 1.2 * sc, color,
+                   rot=(0, (i * 47) % 180, 0))
+
     # Palmeras en la isla vecina (silueta).
     for x, z in ((181, -129), (195, -141), (211, -127), (169, -145),
                  (223, -149), (191, -157), (205, -113)):
@@ -1447,12 +1638,16 @@ def _neighbour_island(out) -> None:
         _disc(out, cx + dx, cz + dz, r + 8, 0.05, 0.005, OCEAN_LAGOON)
         _disc(out, cx + dx, cz + dz, r + 1, 0.05, 0.06, SAND)
         _disc(out, cx + dx, cz + dz, r - 7, 0.05, 0.10, GRASS_DARK)
-    # Colinas boscosas.
+    # Colinas boscosas: base de terreno y copas de árboles redondeadas.
     for dx, dz, r, h in ((-20, 6, 18, 9), (14, -4, 22, 12), (38, 8, 14, 7),
                          (-2, 24, 12, 6), (-44, -2, 12, 5)):
-        _sphere(out, cx + dx, 0.2 + h * 0.5, cz + dz, r, TREE)
-        _sphere(out, cx + dx - 6, 0.2 + h, cz + dz + 4, r * 0.55,
-                _shade(TREE, 1.12))
+        _dome(out, cx + dx, cz + dz, r, h, GRASS_DARK)
+        for k in range(4):
+            ang = math.radians(k * 91.0 + dx)
+            tx = cx + dx + math.cos(ang) * r * 0.45
+            tz = cz + dz + math.sin(ang) * r * 0.45
+            _sphere(out, tx, 0.2 + h + 2.0, tz, r * 0.24,
+                    TREE if k % 2 == 0 else HEDGE)
     # Casas diminutas y un muelle lejano.
     for dx, dz in ((-6, 34), (18, 34), (48, 18)):
         _box(out, cx + dx, 1.2, cz + dz, 5, 2.4, 4, "D9D2C2")
@@ -1554,6 +1749,7 @@ def build_epstein_island(spec: dict | None = None) -> list:
 
     out: list = []
     _terrain(out)
+    _hills(out)
     _paths(out)
     _hedges(out)
     _temple(out)

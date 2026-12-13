@@ -601,7 +601,7 @@ def tool_create_grove_street(args: dict[str, Any]) -> dict[str, Any]:
         "monsters": args.get("monsters") or ["tinkywinky"],
         "boss": args.get("boss", "none"),
         "ambience": "none",
-        "vehicles": True,
+        "vehicles": False,
         "structures": [{"type": "grove", "center": [float(center[0]), float(center[1])]}],
         "filename": args.get("filename") or "Grove Street.txt",
     }
@@ -718,7 +718,7 @@ def tool_create_village(args: dict[str, Any]) -> dict[str, Any]:
         "monsters": args.get("monsters") or ["tinkywinky"],
         "boss": args.get("boss", "none"),
         "ambience": "none",
-        "vehicles": True,
+        "vehicles": False,
         "structures": [{"type": "village",
                         "center": [float(center[0]), float(center[1])]}],
         "filename": args.get("filename") or "Caleta del Faro.txt",

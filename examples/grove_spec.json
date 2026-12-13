@@ -11,7 +11,7 @@
   "monsters": ["tinkywinky"],
   "boss": "none",
   "ambience": "none",
-  "vehicles": true,
+  "vehicles": false,
   "structures": [
     {
       "type": "grove",

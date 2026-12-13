@@ -25,8 +25,8 @@
   infantil** (arenero, columpios, tobogán, balancín), **6 figuras** (Epstein y
   niños), **huevos de pascua** (botella, sandalia, pato de goma, custard,
   roca grabada), **caminos más anchos** y rutas nuevas. La isla pasa a
-  **3 060 objetos** y los vehículos quedan activados por defecto en todos los
-  mapas nuevos.
+  **3 060 objetos** y los vehículos quedan activados en la isla de Epstein;
+  el resto de mapas no los activa por defecto.
 - El visor resuelve `tex=` a un color medio con corrección gamma para que las
   previsualizaciones no salgan ennegrecidas.
 - Se empaquetaron portadas/vistas de `Caleta del Faro` y se regeneró la isla.
@@ -335,8 +335,16 @@ Trabajo principal terminado. Pendientes opcionales:
 - 2026-12-13: Isla enriquecida y accesible: templo iluminado, cripta con nicho
   secreto, residencia/cabañas/casetas entrables, helicóptero, parque infantil,
   figuras, huevos de pascua, caminos más anchos y rutas nuevas. Instalada con
-  **3060 objetos**, `ok=true`, round-trip 3060 → 3060. Los mapas nuevos se
-  crean con **vehículos activados por defecto** (`--no-vehicles` para quitarlos).
+  **3060 objetos**, `ok=true`, round-trip 3060 → 3060. Los vehículos se
+  activan solo en la isla de Epstein; el resto de mapas no los lleva por
+  defecto.
+- 2026-12-13: Pasada de naturalización de la isla: el terreno, la arena, los
+  caminos, las casas, los tejados y la vegetación usan texturas verificadas del
+  juego (`Grass`, `Sand_01`, `Dirt_1A`, `Rock3`, `Wood1`, `bluemetal`,
+  `BushA_A`…) en lugar de colores planos. Se añadieron **colinas suaves** con
+  lóbulos, roquedos, manchas irregulares de tierra y hierba, y palmeras/árboles
+  con copas redondeadas. El templo conserva sus franjas azul/blanco como
+  excepción permitida. La isla queda en **3739 objetos**, `ok=true`.
 
 ## 8. Resultado final y comandos
 
@@ -389,24 +397,32 @@ Slendytubbies3_REDACTED_Windows_v0.3.6a/User_Data/Custom Maps/Isla de Epstein.tx
 
 #### Isla de Epstein
 
-- 2323 objetos: bloques, cilindros y esferas, más textos, luces, 10 custards,
-  1 shop y los dos spawns del equipo.
+- **3739 objetos**: 1292 bloques, 536 cilindros, 1836 esferas, 54 luces,
+  12 custards, 6 textos, 1 shop y los dos spawns del equipo.
 - Isla de ~270 × 215 m rodeada de mar profundo, arrecife turquesa y espuma;
-  playas de arena clara y una cala de arena rosada al sur.
-- Templo al suroeste: cuerpo cuadrado de 18 m con nueve franjas azul/blanco,
-  puerta arqueada de madera con aldabas doradas, ventanas arqueadas oscuras en
-  las otras tres fachadas, azotea plana tostada, terraza de mármol de 36 m y
-  laberinto rojo/blanco frente a la entrada; palmeras y setos alrededor.
-- Residencia principal al norte (piedra clara, tejado azul, columnas y
-  ventanales), piscina con cuatro cabañas, villas de invitados y casetas.
+  playas de arena texturada y una cala de arena rosada al sur.
+- **Terreno natural**: discos de `Grass`, `Sand_01`, `Dirt_1A`, `Old_Grass` y
+  `Rock_Ground_1A1`, con manchas irregulares y cinco colinas suaves de lóbulos
+  múltiples, roquedos y matas.
+- **Vegetación redondeada**: palmeras con tronco `Log_A` y frondas elipsoidales
+  (`BushC_A`/`BushA_A`), árboles de copas solapadas (`BushC_A`, `BushB_A`,
+  `FernA_A`) y setos texturados.
+- Templo al suroeste: cuerpo cuadrado de 18 m con nueve franjas azul/blanco
+  (excepción de color permitida), puerta arqueada de madera, ventanas oscuras,
+  azotea texturada, terraza de piedra, cripta con nicho secreto y laberinto.
+- Residencia principal de piedra, villas de ladrillo/piedra/madera, piscina,
+  cabañas y casetas entrables, todas con paredes, suelos y tejados texturados
+  (`T_Concrete_Plates_D`, `Bricks2`, `TI_StoneWall_Dif`, `LogWall_A`,
+  `WoodFloor_A`, `bluemetal`).
 - Muelle de madera con caseta, yate blanco con franja azul y velero.
-- Helipuerto con anillo blanco y "H", dos casetas azules, pista de tenis,
-  reloj de sol con bancos y farolas a lo largo de los caminos.
+- Helipuerto con anillo, "H" y helicóptero; pista de tenis, reloj de sol,
+  parque infantil, figuras y huevos de pascua.
 - Isla vecina (Great St. James) al fondo, barcos, boyas y carteles
-  ("LITTLE ST. JAMES", "TEMPLE", "PINK BEACH").
-- Validación: `ok=true`, sin errores ni avisos. Round-trip: 2323 → 2323.
-- Renders revisados: `/tmp/opencode/st3_renders/isla_iso3.png`,
-  `isla_top4.png`, `centro_iso.png` y la fachada del templo en
+  ("LITTLE ST. JAMES", "TEMPLE", "PINK BEACH"). Vehículos activados; es el
+  único mapa con vehículos, el resto se genera con `vehicles=no`.
+- Validación: `ok=true`, sin errores ni avisos. Round-trip: 3739 → 3739.
+- Renders revisados: `/tmp/opencode/st3_renders/isla5_close.png`,
+  `isla5_top.png` y la fachada del templo en
   `maps/Isla de Epstein/perspectiva_jugador.png`.
 
 ### Paquetes de presentación (`maps/`)

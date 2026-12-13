@@ -2,7 +2,7 @@ Isla de Epstein
 ===============
 
 Autor: MCP Map Creator
-Objetos: 3060
+Objetos: 3739
 Modos: all
 Cielo: day
 
@@ -16,6 +16,7 @@ Isla de Epstein.txt      Mapa listo para el juego.
 Descripción
 -----------
 - Recreación libre de Little St. James (islas Vírgenes, Caribe).
+- Terreno, caminos, casas y vegetación con texturas naturales; colinas suaves.
 - Templo accesible e iluminado sobre podio de piedra, con cripta y cámara secreta.
 - Residencia, piscina, cabañas y casetas entrables; helipuerto con helicóptero.
 - Parque infantil, playa rosada, pista de tenis, huevos de pascua y vehículos.

@@ -197,7 +197,7 @@ class ST3Map:
     monsters: list[str] = field(default_factory=lambda: list(C.DEFAULT_MONSTERS))
     boss: str = C.DEFAULT_BOSS
     ambience: str = C.DEFAULT_AMBIENCE
-    vehicles: bool = True
+    vehicles: bool = False
     objects: list[MapObject] = field(default_factory=list)
 
     @property
@@ -1168,7 +1168,7 @@ def build_map_from_spec(spec: dict[str, Any]) -> ST3Map:
     mapa.monsters = [str(m) for m in monsters if m]
     mapa.boss = str(spec.get("boss", spec.get("jefe", C.DEFAULT_BOSS)))
     mapa.ambience = str(spec.get("ambience", spec.get("ambiente", C.DEFAULT_AMBIENCE)))
-    mapa.vehicles = bool(spec.get("vehicles", spec.get("vehiculos", True)))
+    mapa.vehicles = bool(spec.get("vehicles", spec.get("vehiculos", False)))
     modes = spec.get("modes", spec.get("modos", ["all"]))
     mapa.modes = modes if isinstance(modes, list) else [str(modes)]
 

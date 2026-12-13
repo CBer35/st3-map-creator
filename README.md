@@ -41,11 +41,14 @@ superficie grande usa color plano.
 
 ### Isla de Epstein — Little St. James
 
-Recreación libre del Caribe: templo de rayas azules y blancas sobre un podio de
-piedra con **cripta secreta y cámara de oro**, residencia principal, piscina,
-cabañas accesibles, muelle, yate, helipuerto con helicóptero, pista de tenis,
-playa con zona infantil, huevos de pascua repartidos y una isla vecina al fondo.
-Los vehículos están activados.
+Recreación libre del Caribe con **terreno texturado y colinas suaves**:
+templo de rayas azules y blancas sobre un podio de piedra con **cripta secreta
+y cámara de oro**, residencia principal, piscina, cabañas accesibles, muelle,
+yate, helipuerto con helicóptero, pista de tenis, playa con zona infantil,
+huevos de pascua repartidos y una isla vecina al fondo. La vegetación usa
+texturas de árbol, helecho y arbusto, y las casas piedra, ladrillo, madera y
+metal en vez de colores planos. Es el único mapa de ejemplo con vehículos
+activados; el resto se genera con `vehicles=no` salvo que se pida lo contrario.
 
 | Portada | Vista superior | Perspectiva |
 |---|---|---|
@@ -330,9 +333,11 @@ python3 cli.py self-test       # ejemplos + generadores + round-trip
   `.txt` en la carpeta que se le indique, comprueba que se parsean sin errores.
 - `Caleta del Faro`: 729 objetos, `ok=true`, sin avisos; las 34 texturas usadas
   existen en `textures.json`.
-- `Isla de Epstein`: 3060 objetos, `ok=true`; templo iluminado sobre podio de
+- `Isla de Epstein`: 3739 objetos, `ok=true`; templo iluminado sobre podio de
   piedra con cripta y nicho secreto, cabañas y casetas entrables, helicóptero,
-  parque infantil, figuras, huevos de pascua y vehículos activados.
+  parque infantil, figuras, huevos de pascua y vehículos activados. El terreno,
+  los caminos, las casas y la vegetación usan texturas verificadas del juego,
+  con colinas suaves, manchas irregulares de tierra y hierba y matas de hierba sueltas.
 - `Grove Street`: 2897 objetos, `ok=true`.
 - El visor exporta PNG sin Pillow ni dependencias externas (solo `zlib`).
 

@@ -266,7 +266,7 @@ def cmd_grove(args: argparse.Namespace) -> int:
         "monsters": [m.strip() for m in (args.monsters or "tinkywinky").split(",") if m.strip()],
         "boss": args.boss or "none",
         "ambience": "none",
-        "vehicles": True,
+        "vehicles": False,
         "structures": [{
             "type": "grove",
             "center": [args.center_x, args.center_z],
@@ -600,9 +600,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--monsters", default="tinkywinky")
     p.add_argument("--boss", default="none")
     p.add_argument("--vehicles", dest="vehicles", action="store_true",
-                   default=True, help="Vehículos activados (por defecto)")
+                   default=False, help="Activa los vehículos")
     p.add_argument("--no-vehicles", dest="vehicles", action="store_false",
-                   help="Desactiva los vehículos")
+                   help="Desactiva los vehículos (por defecto)")
     p.add_argument("--filename", default="Caleta del Faro.txt")
     p.add_argument("--out-dir", default=None)
     p.add_argument("--overwrite", action="store_true")

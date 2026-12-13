@@ -555,10 +555,16 @@ def _texture_color(name: Any) -> tuple[int, int, int] | None:
     except Exception:  # pragma: no cover - el render no debe fallar por esto
         rgb = None
     if rgb is not None:
-        rgb = tuple(  # type: ignore[assignment]
-            max(0, min(255, int(round((c / 255.0) ** (1.0 / 2.2) * 255.0))))
-            for c in rgb
-        )
+        # Corrige el brillo (gamma) sin lavar la saturación: la hierba sigue
+        # verde y la madera marrón, en vez de gris claro.
+        r, g, b = rgb
+        lum = 0.2126 * r + 0.7152 * g + 0.0722 * b
+        if lum > 0.01:
+            target = (lum / 255.0) ** (1.0 / 2.2) * 255.0
+            scale = target / lum
+            rgb = tuple(  # type: ignore[assignment]
+                max(0, min(255, int(round(c * scale)))) for c in (r, g, b)
+            )
     _TEX_COLOR_CACHE[key] = rgb
     return rgb
 

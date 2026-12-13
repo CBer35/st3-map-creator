@@ -7,7 +7,7 @@
   "monsters": ["tinkywinky"],
   "boss": "bosscave",
   "ambience": "none",
-  "vehicles": true,
+  "vehicles": false,
   "structures": [
     {
       "type": "castle",

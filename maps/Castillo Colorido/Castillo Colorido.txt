@@ -9,7 +9,7 @@ monster=tinkywinky
 monsters=tinkywinky
 boss=bosscave
 ambience=none
-vehicles=yes
+vehicles=no
 # objects: type | position | rotation | scale | settings
 obj|block|0,3,-18|0,0,0|36,6,1.6|col=E63946
 obj|block|0,0.45,-18|0,0,0|36,0.9,1.792|col=F1C40F

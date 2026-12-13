@@ -21,6 +21,23 @@ Tu objetivo no es solo que el mapa valide: es que **se vea como un lugar real**,
    - paredes y suelos grandes: `tile=1` a `tile=3`,
    - objetos pequeños: `tile=0.5` a `tile=1`,
    - evita estirar una textura de ladrillo 20 metros sin repetirla.
+7. **El suelo no es una losa verde.** Usa texturas de césped, tierra, arena o
+   roca (`Grass`, `Dirt_1A`, `Sand_01`, `Rock_Ground_1A1`…) y añade variación:
+   manchas irregulares, caminos texturados y **colinas suaves** (medias esferas
+   achatadas o discos escalonados), nunca un plano perfecto de un solo color.
+8. **La vegetación no son cubos.** Troncos con textura de corteza (`Log_A`,
+   `tree_d`) y copas redondeadas con esferas/elipsoides y texturas de hoja
+   (`BushC_A`, `BushA_A`, `FernA_A`). Las palmeras usan frondas elipsoidales,
+   no tablones rectangulares.
+9. **Las casas se construyen con materiales.** Paredes de piedra, ladrillo,
+   madera o placas de hormigón (`TI_StoneWall_Dif`, `Bricks2`, `LogWall_A`,
+   `T_Concrete_Plates_D`); tejados de teja o metal (`Roof_A`, `TI_Wood_Roof`,
+   `bluemetal`); suelos de madera (`WoodFloor_A`). Evita fachadas de color
+   plano.
+10. Los únicos bloques de color plano aceptables en superficies grandes son
+    los del **templo** (sus franjas azul/blanco) y excepciones justificadas:
+    agua, pintura de vehículos, líneas de una cancha o detalles decorativos
+    pequeños. Todo lo demás va texturado.
 
 ---
 
@@ -37,7 +54,7 @@ Tu objetivo no es solo que el mapa valide: es que **se vea como un lugar real**,
    - planta de casa: 3–6 m,
    - árbol: 5–12 m,
    - camino: 2,5–5 m de ancho.
-5. Crea con `create_map` (o un atajo como `create_grove_street`). Los mapas nuevos llevan **`vehicles=yes` por defecto**; no lo desactives salvo que el usuario lo pida.
+5. Crea con `create_map` (o un atajo como `create_grove_street`). Por ahora **solo la isla de Epstein lleva `vehicles=yes`**; no actives vehículos en otros mapas salvo que el usuario lo pida expresamente.
 6. `validate_map`.
 7. `render_map` en `iso` y `first` para revisar el resultado.
 8. Corrige y repite hasta que no haya errores, avisos ni objetos flotantes.
